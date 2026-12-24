@@ -26,7 +26,7 @@
     {
       "number": "5",
       "name": "Bootstrap, CLI, Doctor & Packaging",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "6",
@@ -36,8 +36,8 @@
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 5 of 6 · 67% · executing"
+    "label": "Advance to the next step (plan phase 6)",
+    "reason": "Phase 6 of 6 — needs a plan"
   },
-  "updated_at": "2026-12-24T19:54:22.673Z"
+  "updated_at": "2026-12-24T19:57:42.855Z"
 }

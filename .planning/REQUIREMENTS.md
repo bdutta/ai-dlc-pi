@@ -46,17 +46,17 @@ Requirements for the complete port. Each maps to roadmap phases.
 
 ### Bootstrap, CLI & Diagnostics
 
-- [ ] **BOOT-01**: `pi aidlc init` in pi and `pig aidlc init` in pig bootstrap a project: write harness-native runtime tree, `aidlc/` workspace, config, state layout, and managed `.gitignore`/`.gitattributes` blocks (with in-session/standalone CLI fallback if CLI contribution is unsupported).
-- [ ] **BOOT-02**: `/aidlc <request>` (or `$aidlc` as required) enters the workflow; flags (`--status`, `--stage`, `--phase`, `--scope`, `--depth`, `--test-strategy`, `--project-type`, `--resume`, `--help`, `--version`, `compose`) are supported.
-- [ ] **BOOT-03**: `/aidlc --doctor` diagnoses the install tree, runtime tree, trust/config, and state version for both harnesses.
-- [ ] **BOOT-04**: Model policy, config flags, provider/trust diagnostics, and onboarding guidance are available per upstream lifecycle.
+- [x] **BOOT-01**: `pi aidlc init` in pi and `pig aidlc init` in pig bootstrap a project: write harness-native runtime tree, `aidlc/` workspace, config, state layout, and managed `.gitignore`/`.gitattributes` blocks (with in-session/standalone CLI fallback if CLI contribution is unsupported).
+- [x] **BOOT-02**: `/aidlc <request>` (or `$aidlc` as required) enters the workflow; flags (`--status`, `--stage`, `--phase`, `--scope`, `--depth`, `--test-strategy`, `--project-type`, `--resume`, `--help`, `--version`, `compose`) are supported.
+- [x] **BOOT-03**: `/aidlc --doctor` diagnoses the install tree, runtime tree, trust/config, and state version for both harnesses.
+- [x] **BOOT-04**: Model policy, config flags, provider/trust diagnostics, and onboarding guidance are available per upstream lifecycle.
 
 ### Harness Integration & Packaging
 
 - [x] **HARN-01**: One TypeScript/Node codebase runs as a pi extension (in-process) and a pig extension (isolated Node subprocess via Pi-compatible API), with adapters only for differing events/layout/CLI naming.
-- [ ] **HARN-02**: The package installs via both harness package flows with explicit member listings and passes validation (`pig install --validate-only`, pi equivalent); project-vs-global trust behavior is documented.
-- [ ] **HARN-03**: Interactive question rendering and structured asks work on both harnesses; limits (option counts, message sizes) are measured and enforced.
-- [ ] **HARN-04**: Progress/status surfaces (status line/widgets) show current stage and unit progress where supported.
+- [x] **HARN-02**: The package installs via both harness package flows with explicit member listings and passes validation (`pig install --validate-only`, pi equivalent); project-vs-global trust behavior is documented.
+- [x] **HARN-03**: Interactive question rendering and structured asks work on both harnesses; limits (option counts, message sizes) are measured and enforced.
+- [x] **HARN-04**: Progress/status surfaces (status line/widgets) show current stage and unit progress where supported.
 
 ### Advanced Parity
 
@@ -123,14 +123,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EXEC-03 | Phase 4 | Complete |
 | EXEC-04 | Phase 4 | Complete |
 | EXEC-05 | Phase 4 | Complete |
-| BOOT-01 | Phase 5 | Pending |
-| BOOT-02 | Phase 5 | Pending |
-| BOOT-03 | Phase 5 | Pending |
-| BOOT-04 | Phase 5 | Pending |
+| BOOT-01 | Phase 5 | Complete |
+| BOOT-02 | Phase 5 | Complete |
+| BOOT-03 | Phase 5 | Complete |
+| BOOT-04 | Phase 5 | Complete |
 | HARN-01 | Phase 1 | Complete |
-| HARN-02 | Phase 5 | Pending |
-| HARN-03 | Phase 5 | Pending |
-| HARN-04 | Phase 5 | Pending |
+| HARN-02 | Phase 5 | Complete |
+| HARN-03 | Phase 5 | Complete |
+| HARN-04 | Phase 5 | Complete |
 | ADVN-01 | Phase 6 | Pending |
 | ADVN-02 | Phase 6 | Pending |
 | ADVN-03 | Phase 6 | Pending |

@@ -14,7 +14,7 @@ Build a faithful TypeScript/Node port of `awslabs/aidlc-workflows` 2.12.x for th
 - [x] **Phase 2: Engine, State & Manifests** - Deterministic orchestrator/conductor, all stages/scopes/agents, artifacts, audit, sensors, rules, cross-session resume (completed 2026-12-25)
 - [x] **Phase 3: Gate Enforcement & Human Authority** - Blocking pre-tool guards, settled-run continuation, human-turn records, rules delivery, upstream gate patterns (completed 2026-12-25)
 - [x] **Phase 4: Execution Modes & Construction** - Inline/subagent/pipeline/mob via child sessions, reviewer isolation, Units/checkpoints/swarm (completed 2026-12-25)
-- [ ] **Phase 5: Bootstrap, CLI, Doctor & Packaging** - `pi/pig aidlc init`, `/aidlc` flags, doctor/config/onboarding, install+validation on both harnesses, UI surfaces
+- [x] **Phase 5: Bootstrap, CLI, Doctor & Packaging** - `pi/pig aidlc init`, `/aidlc` flags, doctor/config/onboarding, install+validation on both harnesses, UI surfaces (completed 2026-12-25)
 - [ ] **Phase 6: Advanced Parity & Fidelity Audit** - Composer, auxiliary skills, plugins, team/multi-repo, full test suite, divergence log, re-vendor process
 
 ## Phase Details
@@ -122,18 +122,18 @@ Plans:
   3. `/aidlc --doctor` reports install, runtime tree, trust/config, and state version health for both harnesses.
   4. Package installs and validates on both harnesses with explicit member listings and documented trust behavior.
   5. Question rendering respects measured harness limits and status/widgets show stage/unit progress where supported.
-**Plans**: 4 plans
+**Plans**: 4/4 plans complete
 
 Plans:
 **Wave 1**
-- [ ] 05-01: Bootstrap CLI (`pi aidlc init` / `pig aidlc init`) and in-session fallback
-- [ ] 05-02: `/aidlc` command surface, flags, and question rendering limits
+- [x] 05-01: Bootstrap CLI (`pi aidlc init` / `pig aidlc init`) and in-session fallback
+- [x] 05-02: `/aidlc` command surface, flags, and question rendering limits
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 05-03: Doctor, config lifecycle, onboarding, and model policy diagnostics
+- [x] 05-03: Doctor, config lifecycle, onboarding, and model policy diagnostics
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 05-04: Packaging, trust validation, and progress/status surfaces
+- [x] 05-04: Packaging, trust validation, and progress/status surfaces
 
 ### Phase 6: Advanced Parity & Fidelity Audit
 **Goal**: Complete remaining upstream capabilities (composer, auxiliary skills, plugins, team/multi-repo) and prove fidelity with a full test suite and divergence log.
@@ -164,5 +164,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Engine, State & Manifests | 5/5 | Complete    | 2026-12-25 |
 | 3. Gate Enforcement & Human Authority | 4/4 | Complete    | 2026-12-25 |
 | 4. Execution Modes & Construction | 4/4 | Complete    | 2026-12-25 |
-| 5. Bootstrap, CLI, Doctor & Packaging | 0/4 | Not started | - |
+| 5. Bootstrap, CLI, Doctor & Packaging | 4/4 | Complete    | 2026-12-25 |
 | 6. Advanced Parity & Fidelity Audit | 0/4 | Not started | - |
