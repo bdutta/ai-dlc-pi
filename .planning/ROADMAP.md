@@ -13,7 +13,7 @@ Build a faithful TypeScript/Node port of `awslabs/aidlc-workflows` 2.12.x for th
 - [x] **Phase 1: Core Vendoring & Node Runtime** - Vendor upstream core 2.12.x, build Bun→Node shim, prove equivalence, scaffold one dual-harness extension codebase (completed 2026-12-24)
 - [x] **Phase 2: Engine, State & Manifests** - Deterministic orchestrator/conductor, all stages/scopes/agents, artifacts, audit, sensors, rules, cross-session resume (completed 2026-12-25)
 - [x] **Phase 3: Gate Enforcement & Human Authority** - Blocking pre-tool guards, settled-run continuation, human-turn records, rules delivery, upstream gate patterns (completed 2026-12-25)
-- [ ] **Phase 4: Execution Modes & Construction** - Inline/subagent/pipeline/mob via child sessions, reviewer isolation, Units/checkpoints/swarm
+- [x] **Phase 4: Execution Modes & Construction** - Inline/subagent/pipeline/mob via child sessions, reviewer isolation, Units/checkpoints/swarm (completed 2026-12-25)
 - [ ] **Phase 5: Bootstrap, CLI, Doctor & Packaging** - `pi/pig aidlc init`, `/aidlc` flags, doctor/config/onboarding, install+validation on both harnesses, UI surfaces
 - [ ] **Phase 6: Advanced Parity & Fidelity Audit** - Composer, auxiliary skills, plugins, team/multi-repo, full test suite, divergence log, re-vendor process
 
@@ -99,18 +99,18 @@ Plans:
   3. Reviewer isolation prevents sibling-unit access; dispatch/completion ordering is recorded on disk, never child self-reported.
   4. Construction Units run unit-major and stage-major with checkpoints, per-Unit Plan Approval, and halt-and-ask on failure.
   5. Swarm batches run dependency-ready Units with batch checkpoints and bounded nesting depth.
-**Plans**: 4 plans
+**Plans**: 4/4 plans complete
 
 Plans:
 **Wave 1**
-- [ ] 04-01: Child-session dispatcher with brief synthesis, receipt recording, and depth budget
+- [x] 04-01: Child-session dispatcher with brief synthesis, receipt recording, and depth budget
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 04-02: Reviewer isolation by construction and delegated rule delivery
-- [ ] 04-03: Construction Units, checkpoints, Plan Approval, and walking-skeleton handling
+- [x] 04-02: Reviewer isolation by construction and delegated rule delivery
+- [x] 04-03: Construction Units, checkpoints, Plan Approval, and walking-skeleton handling
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 04-04: Swarm/parallel Unit execution with batch checkpoints and failure handling
+- [x] 04-04: Swarm/parallel Unit execution with batch checkpoints and failure handling
 
 ### Phase 5: Bootstrap, CLI, Doctor & Packaging
 **Goal**: Users can install the extension on pi and pig and bootstrap/inspect a project natively, with working `/aidlc` flags, diagnostics, and UI status.
@@ -158,6 +158,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Core Vendoring & Node Runtime | 3/3 | Complete    | 2026-12-24 |
 | 2. Engine, State & Manifests | 5/5 | Complete    | 2026-12-25 |
 | 3. Gate Enforcement & Human Authority | 4/4 | Complete    | 2026-12-25 |
-| 4. Execution Modes & Construction | 0/4 | Not started | - |
+| 4. Execution Modes & Construction | 4/4 | Complete    | 2026-12-25 |
 | 5. Bootstrap, CLI, Doctor & Packaging | 0/4 | Not started | - |
 | 6. Advanced Parity & Fidelity Audit | 0/4 | Not started | - |

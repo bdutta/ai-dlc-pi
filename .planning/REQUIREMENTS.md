@@ -38,11 +38,11 @@ Requirements for the complete port. Each maps to roadmap phases.
 
 ### Stages & Execution Modes
 
-- [ ] **EXEC-01**: Inline stages execute in the conductor session with persona/knowledge framing and user interaction.
-- [ ] **EXEC-02**: Subagent, pipeline (2-link reverse-engineering), and mob (user stories) stages execute via child sessions with brief synthesis, rule delivery, completion receipts, and retry/fallback behavior.
-- [ ] **EXEC-03**: Reviewer isolation is enforced by construction (tool allowlist/cwd/worktree) and recorded dispatch/completion ordering matches upstream expectations.
-- [ ] **EXEC-04**: Construction Units work in unit-major and stage-major order; checkpoints, Plan Approval per Unit, walking-skeleton stance, and halt-and-ask on failure are supported.
-- [ ] **EXEC-05**: Swarm/parallel Construction runs dependency-ready Units via child sessions with batch checkpoints and depth budgeting.
+- [x] **EXEC-01**: Inline stages execute in the conductor session with persona/knowledge framing and user interaction.
+- [x] **EXEC-02**: Subagent, pipeline (2-link reverse-engineering), and mob (user stories) stages execute via child sessions with brief synthesis, rule delivery, completion receipts, and retry/fallback behavior.
+- [x] **EXEC-03**: Reviewer isolation is enforced by construction (tool allowlist/cwd/worktree) and recorded dispatch/completion ordering matches upstream expectations.
+- [x] **EXEC-04**: Construction Units work in unit-major and stage-major order; checkpoints, Plan Approval per Unit, walking-skeleton stance, and halt-and-ask on failure are supported.
+- [x] **EXEC-05**: Swarm/parallel Construction runs dependency-ready Units via child sessions with batch checkpoints and depth budgeting.
 
 ### Bootstrap, CLI & Diagnostics
 
@@ -118,11 +118,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GATE-04 | Phase 3 | Complete |
 | GATE-05 | Phase 3 | Complete |
 | GATE-06 | Phase 3 | Complete |
-| EXEC-01 | Phase 4 | Pending |
-| EXEC-02 | Phase 4 | Pending |
-| EXEC-03 | Phase 4 | Pending |
-| EXEC-04 | Phase 4 | Pending |
-| EXEC-05 | Phase 4 | Pending |
+| EXEC-01 | Phase 4 | Complete |
+| EXEC-02 | Phase 4 | Complete |
+| EXEC-03 | Phase 4 | Complete |
+| EXEC-04 | Phase 4 | Complete |
+| EXEC-05 | Phase 4 | Complete |
 | BOOT-01 | Phase 5 | Pending |
 | BOOT-02 | Phase 5 | Pending |
 | BOOT-03 | Phase 5 | Pending |

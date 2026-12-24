@@ -1,9 +1,9 @@
 ---
 phase: "4"
 slug: "execution-modes-construction"
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: validated
+nyquist_compliant: true
+wave_0_complete: true
 created: "2026-12-25"
 ---
 
@@ -38,10 +38,10 @@ created: "2026-12-25"
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 04-01-01 | 04-01 | 1 | EXEC-01, EXEC-02 | T-04-01 | Inline stage context includes persona/knowledge/rules; child dispatch creates session with synthesized brief/rules and on-disk receipt; depth budget enforced | integration | `node --test tests/dispatcher.test.mjs tests/execution-modes.test.mjs` | ❌ W0 | ⬜ pending |
-| 04-02-01 | 04-02 | 2 | EXEC-03 | T-04-02 | Reviewer isolation by construction (allowlist/cwd/worktree) and dispatch/completion ordering on disk; delegated briefs carry rule proof | integration | `node --test tests/reviewer-isolation.test.mjs tests/delegated-rules.test.mjs` | ❌ W0 | ⬜ pending |
-| 04-03-01 | 04-03 | 2 | EXEC-04 | T-04-03 | Construction Units run unit-major/stage-major with per-Unit Plan Approval, checkpoints, halt-and-ask, walking-skeleton stance | integration | `node --test tests/construction-units.test.mjs tests/construction-checkpoints.test.mjs` | ❌ W0 | ⬜ pending |
-| 04-04-01 | 04-04 | 3 | EXEC-05 | T-04-04 | Swarm runs dependency-ready Units in batches with depth budget, batch checkpoints, receipts, failure handling | integration | `node --test tests/swarm-batches.test.mjs tests/swarm-failures.test.mjs` | ❌ W0 | ⬜ pending |
+| 04-01-01 | 04-01 | 1 | EXEC-01, EXEC-02 | T-04-01 | Inline stage context includes persona/knowledge/rules; child dispatch creates session with synthesized brief/rules and on-disk receipt; depth budget enforced | integration | `node --test tests/dispatcher.test.mjs tests/execution-modes.test.mjs` | ✅ | ✅ green |
+| 04-02-01 | 04-02 | 2 | EXEC-03 | T-04-02 | Reviewer isolation by construction (allowlist/cwd/worktree) and dispatch/completion ordering on disk; delegated briefs carry rule proof | integration | `node --test tests/reviewer-isolation.test.mjs tests/delegated-rules.test.mjs` | ✅ | ✅ green |
+| 04-03-01 | 04-03 | 2 | EXEC-04 | T-04-03 | Construction Units run unit-major/stage-major with per-Unit Plan Approval, checkpoints, halt-and-ask, walking-skeleton stance | integration | `node --test tests/construction-units.test.mjs tests/construction-checkpoints.test.mjs` | ✅ | ✅ green |
+| 04-04-01 | 04-04 | 3 | EXEC-05 | T-04-04 | Swarm runs dependency-ready Units in batches with depth budget, batch checkpoints, receipts, failure handling | integration | `node --test tests/swarm-batches.test.mjs tests/swarm-failures.test.mjs` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -49,10 +49,10 @@ created: "2026-12-25"
 
 ## Wave 0 Requirements
 
-- [ ] `tests/dispatcher.test.mjs`, `tests/execution-modes.test.mjs`
-- [ ] `tests/reviewer-isolation.test.mjs`, `tests/delegated-rules.test.mjs`
-- [ ] `tests/construction-units.test.mjs`, `tests/construction-checkpoints.test.mjs`
-- [ ] `tests/swarm-batches.test.mjs`, `tests/swarm-failures.test.mjs`
+- [x] `tests/dispatcher.test.mjs`, `tests/execution-modes.test.mjs`
+- [x] `tests/reviewer-isolation.test.mjs`, `tests/delegated-rules.test.mjs`
+- [x] `tests/construction-units.test.mjs`, `tests/construction-checkpoints.test.mjs`
+- [x] `tests/swarm-batches.test.mjs`, `tests/swarm-failures.test.mjs`
 
 ---
 
@@ -66,11 +66,11 @@ created: "2026-12-25"
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 60s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 60s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-12-25
