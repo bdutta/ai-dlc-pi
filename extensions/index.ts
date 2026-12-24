@@ -11,6 +11,8 @@ import * as gates from "./adapters/gates.ts";
 import * as guards from "./adapters/guards.ts";
 import * as guardGaps from "./adapters/guard-gaps.ts";
 import * as continuation from "./adapters/continuation.ts";
+import * as humanTurn from "./adapters/human-turn.ts";
+import * as approval from "./adapters/approval.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -57,6 +59,11 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
     const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
     const sessionId = String(event?.sessionId ?? event?.session_id ?? callCtx?.sessionId ?? "session");
     return session.onCompaction({ projectDir, sessionId });
+  });
+  pi.on?.("before_agent_start", async (event?: any, callCtx?: any) => {
+    const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
+    if (!event?.prompt && !event?.userPrompt && !event?.text) return;
+    return humanTurn.recordHumanTurn(projectDir, event);
   });
   pi.on?.("session_shutdown", async (event?: any, callCtx?: any) => {
     const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
@@ -133,6 +140,15 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       mapSettledToStopInput: continuation.mapSettledToStopInput,
       evaluateContinuation: continuation.evaluateContinuation,
       createSettledRunHandler: continuation.createSettledRunHandler,
+    },
+    humanTurn: {
+      classifyPromptEvent: humanTurn.classifyPromptEvent,
+      recordHumanTurn: humanTurn.recordHumanTurn,
+    },
+    approval: {
+      validateApproval: approval.validateApproval,
+      requireRecordedApproval: approval.requireRecordedApproval,
+      messageFingerprint: approval.messageFingerprint,
     },
   };
 }
