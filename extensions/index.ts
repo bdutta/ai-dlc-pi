@@ -19,6 +19,7 @@ import * as executionModes from "./adapters/execution-modes.ts";
 import * as dispatcher from "./adapters/dispatcher.ts";
 import * as reviewerDispatch from "./adapters/reviewer-dispatch.ts";
 import * as construction from "./adapters/construction.ts";
+import * as swarm from "./adapters/swarm.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -183,6 +184,14 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       buildReviewerDispatchRecord: reviewerDispatch.buildReviewerDispatchRecord,
       assertReviewerIsolation: reviewerDispatch.assertReviewerIsolation,
       createReviewerDispatcher: reviewerDispatch.createReviewerDispatcher,
+    },
+    swarm: {
+      parseUnitDagFromDocument: swarm.parseUnitDagFromDocument,
+      computeReadyBatches: swarm.computeReadyBatches,
+      resolveSwarmBatchCheckpoint: swarm.resolveSwarmBatchCheckpoint,
+      approveSwarmBatchCheckpoint: swarm.approveSwarmBatchCheckpoint,
+      rejectSwarmBatchCheckpoint: swarm.rejectSwarmBatchCheckpoint,
+      runSwarmBatches: swarm.runSwarmBatches,
     },
     construction: {
       parseConstructionSettings: construction.parseConstructionSettings,
