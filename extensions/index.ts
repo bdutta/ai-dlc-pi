@@ -15,6 +15,8 @@ import * as humanTurn from "./adapters/human-turn.ts";
 import * as approval from "./adapters/approval.ts";
 import * as ruleDelivery from "./adapters/rule-delivery.ts";
 import * as gatePatterns from "./adapters/gate-patterns.ts";
+import * as executionModes from "./adapters/execution-modes.ts";
+import * as dispatcher from "./adapters/dispatcher.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -163,6 +165,17 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       expectedGateChoices: gatePatterns.expectedGateChoices,
       validateGatePattern: gatePatterns.validateGatePattern,
       gateTransitionForChoice: gatePatterns.gateTransitionForChoice,
+    },
+    executionModes: {
+      classifyDirectiveMode: executionModes.classifyDirectiveMode,
+      buildInlineContext: executionModes.buildInlineContext,
+      routeExecutionMode: executionModes.routeExecutionMode,
+    },
+    dispatcher: {
+      resolveDepthBudget: dispatcher.resolveDepthBudget,
+      synthesizeBrief: dispatcher.synthesizeBrief,
+      assertDelegatedRulesPresent: dispatcher.assertDelegatedRulesPresent,
+      createChildSessionDispatcher: dispatcher.createChildSessionDispatcher,
     },
   };
 }
