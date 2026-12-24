@@ -15,7 +15,7 @@ Build a faithful TypeScript/Node port of `awslabs/aidlc-workflows` 2.12.x for th
 - [x] **Phase 3: Gate Enforcement & Human Authority** - Blocking pre-tool guards, settled-run continuation, human-turn records, rules delivery, upstream gate patterns (completed 2026-12-25)
 - [x] **Phase 4: Execution Modes & Construction** - Inline/subagent/pipeline/mob via child sessions, reviewer isolation, Units/checkpoints/swarm (completed 2026-12-25)
 - [x] **Phase 5: Bootstrap, CLI, Doctor & Packaging** - `pi/pig aidlc init`, `/aidlc` flags, doctor/config/onboarding, install+validation on both harnesses, UI surfaces (completed 2026-12-25)
-- [ ] **Phase 6: Advanced Parity & Fidelity Audit** - Composer, auxiliary skills, plugins, team/multi-repo, full test suite, divergence log, re-vendor process
+- [x] **Phase 6: Advanced Parity & Fidelity Audit** - Composer, auxiliary skills, plugins, team/multi-repo, full test suite, divergence log, re-vendor process (completed 2026-12-25)
 
 ## Phase Details
 
@@ -145,18 +145,18 @@ Plans:
   3. Plugin mechanism and team/multi-repo (claims/releases, worktrees, pipeline chains) work on pi/pig.
   4. End-to-end test suite covers parity, guards, resume/compaction, and delegated execution.
   5. Divergence log and re-vendor procedure are complete and exercised against an upstream patch.
-**Plans**: 4 plans
+**Plans**: 4/4 plans complete
 
 Plans:
 **Wave 1**
-- [ ] 06-01: Composer and auxiliary skills
-- [ ] 06-02: Plugin mechanism projection
+- [x] 06-01: Composer and auxiliary skills
+- [x] 06-02: Plugin mechanism projection
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 06-03: Team/multi-repo support (claims, releases, worktrees)
+- [x] 06-03: Team/multi-repo support (claims, releases, worktrees)
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 06-04: Fidelity test suite, divergence log, and upstream re-vendor procedure
+- [x] 06-04: Fidelity test suite, divergence log, and upstream re-vendor procedure
 
 ## Progress
 
@@ -170,4 +170,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Gate Enforcement & Human Authority | 4/4 | Complete    | 2026-12-25 |
 | 4. Execution Modes & Construction | 4/4 | Complete    | 2026-12-25 |
 | 5. Bootstrap, CLI, Doctor & Packaging | 4/4 | Complete    | 2026-12-25 |
-| 6. Advanced Parity & Fidelity Audit | 0/4 | Not started | - |
+| 6. Advanced Parity & Fidelity Audit | 4/4 | Complete    | 2026-12-25 |

@@ -12,7 +12,7 @@ Requirements for the complete port. Each maps to roadmap phases.
 - [x] **CORE-01**: Upstream `awslabs/aidlc-workflows` `core/` 2.12.x is vendored as a pinned, read-only snapshot with MIT license/attribution preserved.
 - [x] **CORE-02**: A minimal, enumerated Bun→Node compatibility shim replaces Bun-only APIs (spawn, file I/O, JSONC, TOML, semver, sleep, which, markdown, locks/FFI) so core runs on Node ≥ 22.13 without Bun installed.
 - [x] **CORE-03**: Golden/differential tests prove Node output equivalence with the Bun reference for engine directives and fingerprint-sensitive functions (markdown rendering, lock behavior, usage records).
-- [ ] **CORE-04**: Upstream release re-vendoring is supported via a documented patch-set and divergence log (no hand edits to core prose/semantics).
+- [x] **CORE-04**: Upstream release re-vendoring is supported via a documented patch-set and divergence log (no hand edits to core prose/semantics).
 
 ### Engine & State
 
@@ -25,7 +25,7 @@ Requirements for the complete port. Each maps to roadmap phases.
 - [x] **ENGN-07**: Audit trail records stage/gate/tool events with audit-first atomicity and mkdir-based locks with stale-lock handling.
 - [x] **ENGN-08**: All 6 deterministic sensors run per-stage bindings and surface findings at gates; sensors can be toggled per intent.
 - [x] **ENGN-09**: Rules/knowledge layers (org/team/project, phases, learnings/practices-discovery) are delivered into stage context and updated at affirmation gates.
-- [ ] **ENGN-10**: The composer (`/aidlc compose`) analyzes requests and proposes scope/depth/test-strategy with human confirmation.
+- [x] **ENGN-10**: The composer (`/aidlc compose`) analyzes requests and proposes scope/depth/test-strategy with human confirmation.
 
 ### Gates & Enforcement
 
@@ -60,14 +60,14 @@ Requirements for the complete port. Each maps to roadmap phases.
 
 ### Advanced Parity
 
-- [ ] **ADVN-01**: Auxiliary skills (issue-report, knowledge, outcomes-pack, replay, session-cost) are available.
-- [ ] **ADVN-02**: Plugin mechanism (strict-additive plugins: stages/agents/scopes/sensors/contributions) projects and works on pi/pig.
-- [ ] **ADVN-03**: Team/multi-repo support (claims/releases, home claims, multi-repo pipeline chains, worktrees) works on pi/pig.
+- [x] **ADVN-01**: Auxiliary skills (issue-report, knowledge, outcomes-pack, replay, session-cost) are available.
+- [x] **ADVN-02**: Plugin mechanism (strict-additive plugins: stages/agents/scopes/sensors/contributions) projects and works on pi/pig.
+- [x] **ADVN-03**: Team/multi-repo support (claims/releases, home claims, multi-repo pipeline chains, worktrees) works on pi/pig.
 
 ### Quality & Verification
 
-- [ ] **QUAL-01**: Test suite covers engine differential parity, guard blocking/refusal, resume across fresh sessions, compaction, and delegated execution end-to-end.
-- [ ] **QUAL-02**: A documented divergence log records every harness-forced adaptation with rationale and verification.
+- [x] **QUAL-01**: Test suite covers engine differential parity, guard blocking/refusal, resume across fresh sessions, compaction, and delegated execution end-to-end.
+- [x] **QUAL-02**: A documented divergence log records every harness-forced adaptation with rationale and verification.
 
 ## v2 Requirements
 
@@ -101,7 +101,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CORE-01 | Phase 1 | Complete |
 | CORE-02 | Phase 1 | Complete |
 | CORE-03 | Phase 1 | Complete |
-| CORE-04 | Phase 6 | Pending |
+| CORE-04 | Phase 6 | Complete |
 | ENGN-01 | Phase 2 | Complete |
 | ENGN-02 | Phase 2 | Complete |
 | ENGN-03 | Phase 2 | Complete |
@@ -111,7 +111,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ENGN-07 | Phase 2 | Complete |
 | ENGN-08 | Phase 2 | Complete |
 | ENGN-09 | Phase 2 | Complete |
-| ENGN-10 | Phase 6 | Pending |
+| ENGN-10 | Phase 6 | Complete |
 | GATE-01 | Phase 3 | Complete |
 | GATE-02 | Phase 3 | Complete |
 | GATE-03 | Phase 3 | Complete |
@@ -131,11 +131,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HARN-02 | Phase 5 | Complete |
 | HARN-03 | Phase 5 | Complete |
 | HARN-04 | Phase 5 | Complete |
-| ADVN-01 | Phase 6 | Pending |
-| ADVN-02 | Phase 6 | Pending |
-| ADVN-03 | Phase 6 | Pending |
-| QUAL-01 | Phase 6 | Pending |
-| QUAL-02 | Phase 6 | Pending |
+| ADVN-01 | Phase 6 | Complete |
+| ADVN-02 | Phase 6 | Complete |
+| ADVN-03 | Phase 6 | Complete |
+| QUAL-01 | Phase 6 | Complete |
+| QUAL-02 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 38 total

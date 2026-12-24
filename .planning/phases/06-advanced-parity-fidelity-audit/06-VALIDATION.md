@@ -1,9 +1,9 @@
 ---
 phase: "6"
 slug: "advanced-parity-fidelity-audit"
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: validated
+nyquist_compliant: true
+wave_0_complete: true
 created: "2026-12-25"
 ---
 # Phase 6 — Validation Strategy
@@ -25,16 +25,16 @@ created: "2026-12-25"
 ## Per-Task Verification Map
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 06-01-01 | 06-01 | 1 | ENGN-10, ADVN-01 | T-06-01 | Composer proposes plan and requires recorded human confirmation; 5 auxiliary skills packaged/listed | integration | `node --test tests/composer.test.mjs tests/auxiliary-skills.test.mjs` | ❌ W0 | ⬜ pending |
-| 06-02-01 | 06-02 | 1 | ADVN-02 | T-06-02 | Strict-additive plugins scaffold/validate/project for pi/pig; malformed rejected | integration | `node --test tests/plugin-projection.test.mjs` | ❌ W0 | ⬜ pending |
-| 06-03-01 | 06-03 | 2 | ADVN-03 | T-06-03 | Claims/releases, home claims, worktrees, multi-repo pipeline chains work | integration | `node --test tests/team-claims.test.mjs tests/multi-repo-worktrees.test.mjs` | ❌ W0 | ⬜ pending |
-| 06-04-01 | 06-04 | 3 | QUAL-01, QUAL-02, CORE-04 | T-06-04 | E2E fidelity suite passes; divergence log complete; re-vendor check/patch procedure exercised | integration | `node --test tests/fidelity-e2e.test.mjs tests/revendor.test.mjs` + `node scripts/revendor.mjs --check` | ❌ W0 | ⬜ pending |
+| 06-01-01 | 06-01 | 1 | ENGN-10, ADVN-01 | T-06-01 | Composer proposes plan and requires recorded human confirmation; 5 auxiliary skills packaged/listed | integration | `node --test tests/composer.test.mjs tests/auxiliary-skills.test.mjs` | ✅ | ✅ green |
+| 06-02-01 | 06-02 | 1 | ADVN-02 | T-06-02 | Strict-additive plugins scaffold/validate/project for pi/pig; malformed rejected | integration | `node --test tests/plugin-projection.test.mjs` | ✅ | ✅ green |
+| 06-03-01 | 06-03 | 2 | ADVN-03 | T-06-03 | Claims/releases, home claims, worktrees, multi-repo pipeline chains work | integration | `node --test tests/team-claims.test.mjs tests/multi-repo-worktrees.test.mjs` | ✅ | ✅ green |
+| 06-04-01 | 06-04 | 3 | QUAL-01, QUAL-02, CORE-04 | T-06-04 | E2E fidelity suite passes; divergence log complete; re-vendor check/patch procedure exercised | integration | `node --test tests/fidelity-e2e.test.mjs tests/revendor.test.mjs` + `node scripts/revendor.mjs --check` | ✅ | ✅ green |
 
 ## Wave 0 Requirements
-- [ ] `tests/composer.test.mjs`, `tests/auxiliary-skills.test.mjs`
-- [ ] `tests/plugin-projection.test.mjs`
-- [ ] `tests/team-claims.test.mjs`, `tests/multi-repo-worktrees.test.mjs`
-- [ ] `tests/fidelity-e2e.test.mjs`, `tests/revendor.test.mjs`
+- [x] `tests/composer.test.mjs`, `tests/auxiliary-skills.test.mjs`
+- [x] `tests/plugin-projection.test.mjs`
+- [x] `tests/team-claims.test.mjs`, `tests/multi-repo-worktrees.test.mjs`
+- [x] `tests/fidelity-e2e.test.mjs`, `tests/revendor.test.mjs`
 
 ## Manual-Only Verifications
 | Behavior | Requirement | Why Manual | Test Instructions |
@@ -42,11 +42,11 @@ created: "2026-12-25"
 | Native `pi` host end-to-end parity and user UAT | QUAL-01 | Local `pi` symlink to `pig`; real user workflow needs host interaction | On host with real `pi`, run `/aidlc` compose/init/doctor/workflow and record parity results |
 
 ## Validation Sign-Off
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 90s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 90s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-12-25

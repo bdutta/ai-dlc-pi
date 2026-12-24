@@ -31,13 +31,13 @@
     {
       "number": "6",
       "name": "Advanced Parity & Fidelity Audit",
-      "status": "pending"
+      "status": "complete"
     }
   ],
   "next": {
-    "command": "/gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 6 of 6 · 83% · executing"
+    "command": "/gsd-new-milestone",
+    "label": "Start a new milestone",
+    "reason": "All phases complete — start a new milestone"
   },
-  "updated_at": "2026-12-24T20:00:23.323Z"
+  "updated_at": "2026-12-24T20:05:57.540Z"
 }
