@@ -117,24 +117,15 @@ import {
 	DEFAULT_SUBPROCESS_TIMEOUT_MS,
 	LONG_SUBPROCESS_TIMEOUT_MS,
 } from "./aidlc-runtime-budget.ts";
-import claimSourcesSensorSource from "../sensors/aidlc-claim-sources.md" with {
-	type: "text",
-};
-import linterSensorSource from "../sensors/aidlc-linter.md" with {
-	type: "text",
-};
-import requiredSectionsSensorSource from "../sensors/aidlc-required-sections.md" with {
-	type: "text",
-};
-import traceabilitySensorSource from "../sensors/aidlc-traceability.md" with {
-	type: "text",
-};
-import typeCheckSensorSource from "../sensors/aidlc-type-check.md" with {
-	type: "text",
-};
-import upstreamCoverageSensorSource from "../sensors/aidlc-upstream-coverage.md" with {
-	type: "text",
-};
+// Node runtime: read sensor markdown manifests as text instead of import attributes.
+const readSensorSource = (name: string): string =>
+	readFileSync(fileURLToPath(new URL(`../sensors/${name}`, import.meta.url)), "utf-8");
+const claimSourcesSensorSource = readSensorSource("aidlc-claim-sources.md");
+const linterSensorSource = readSensorSource("aidlc-linter.md");
+const requiredSectionsSensorSource = readSensorSource("aidlc-required-sections.md");
+const traceabilitySensorSource = readSensorSource("aidlc-traceability.md");
+const typeCheckSensorSource = readSensorSource("aidlc-type-check.md");
+const upstreamCoverageSensorSource = readSensorSource("aidlc-upstream-coverage.md");
 
 // --- Constants ---
 

@@ -5,6 +5,9 @@ import * as workspace from "./adapters/workspace.ts";
 import * as artifacts from "./adapters/artifacts.ts";
 import * as state from "./adapters/state.ts";
 import { createSessionAdapter } from "./adapters/session.ts";
+import * as rules from "./adapters/rules.ts";
+import * as sensors from "./adapters/sensors.ts";
+import * as gates from "./adapters/gates.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -94,5 +97,25 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       mutateStateAuditFirst: state.mutateStateAuditFirst,
     },
     session: createSessionAdapter(),
+    rules: {
+      resolveRulesForStage: rules.resolveRulesForStage,
+      listKnowledgeLayers: rules.listKnowledgeLayers,
+      resolveKnowledgeForAgent: rules.resolveKnowledgeForAgent,
+      buildStageRuleContext: rules.buildStageRuleContext,
+      recordRulesDelivered: rules.recordRulesDelivered,
+      rulesHeldForSession: rules.rulesHeldForSession,
+    },
+    sensors: {
+      listSensors: sensors.listSensors,
+      resolveSensorsForStage: sensors.resolveSensorsForStageId,
+      sensorsEnabledForIntent: sensors.sensorsEnabledForIntent,
+      runStageSensors: sensors.runStageSensors,
+      formatGateFindings: sensors.formatGateFindings,
+    },
+    gates: {
+      resolveGateState: gates.resolveGateState,
+      presentGate: gates.presentGate,
+      sensorGateFindings: gates.sensorGateFindings,
+    },
   };
 }
