@@ -10,6 +10,7 @@ import * as sensors from "./adapters/sensors.ts";
 import * as gates from "./adapters/gates.ts";
 import * as guards from "./adapters/guards.ts";
 import * as guardGaps from "./adapters/guard-gaps.ts";
+import * as continuation from "./adapters/continuation.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -125,6 +126,13 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       createToolCallGuardHandler: guards.createToolCallGuardHandler,
       REGISTERED_GUARDS: guardGaps.REGISTERED_GUARDS,
       GUARD_GAPS: guardGaps.GUARD_GAPS,
+    },
+    continuation: {
+      carveOutReason: continuation.carveOutReason,
+      recursionCapFor: continuation.recursionCapFor,
+      mapSettledToStopInput: continuation.mapSettledToStopInput,
+      evaluateContinuation: continuation.evaluateContinuation,
+      createSettledRunHandler: continuation.createSettledRunHandler,
     },
   };
 }
