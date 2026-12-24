@@ -3,6 +3,8 @@ import { runSmokeCommand, EXTENSION_NAME } from "./commands/smoke.ts";
 import * as conductor from "./adapters/conductor.ts";
 import * as workspace from "./adapters/workspace.ts";
 import * as artifacts from "./adapters/artifacts.ts";
+import * as state from "./adapters/state.ts";
+import { createSessionAdapter } from "./adapters/session.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -38,8 +40,21 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
     }),
   });
 
-  pi.on?.("session_start", async () => {
-    // Phase 1: no durable state yet. Later phases re-derive workflow context from disk here.
+  const session = createSessionAdapter();
+  pi.on?.("session_start", async (event?: any, callCtx?: any) => {
+    const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
+    const sessionId = String(event?.sessionId ?? event?.session_id ?? callCtx?.sessionId ?? "session");
+    return session.onSessionStart({ projectDir, sessionId });
+  });
+  pi.on?.("session_before_compact", async (event?: any, callCtx?: any) => {
+    const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
+    const sessionId = String(event?.sessionId ?? event?.session_id ?? callCtx?.sessionId ?? "session");
+    return session.onCompaction({ projectDir, sessionId });
+  });
+  pi.on?.("session_shutdown", async (event?: any, callCtx?: any) => {
+    const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
+    const sessionId = String(event?.sessionId ?? event?.session_id ?? callCtx?.sessionId ?? "session");
+    session.onSessionShutdown({ projectDir, sessionId, reason: event?.reason });
   });
 
   return {
@@ -71,5 +86,13 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       requiredArtifactsForStage: artifacts.requiredArtifactsForStage,
       stageArtifactPath: artifacts.stageArtifactPath,
     },
+    state: {
+      parseState: state.parseState,
+      deriveStateFromDisk: state.deriveStateFromDisk,
+      readAuditShards: state.readAuditShards,
+      appendAuditRow: state.appendAuditRow,
+      mutateStateAuditFirst: state.mutateStateAuditFirst,
+    },
+    session: createSessionAdapter(),
   };
 }
