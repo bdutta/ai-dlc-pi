@@ -31,8 +31,13 @@ Build a faithful TypeScript/Node port of `awslabs/aidlc-workflows` 2.12.x for th
 **Plans**: 3 plans
 
 Plans:
+**Wave 1**
 - [ ] 01-01: Vendor upstream core 2.12.x snapshot and catalogue all Bun API call sites
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 01-02: Implement Bun→Node compatibility shim and golden differential test harness
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 01-03: Scaffold dual-harness extension package with smoke command
 
 ### Phase 2: Engine, State & Manifests

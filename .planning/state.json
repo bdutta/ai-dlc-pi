@@ -1,0 +1,43 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Core Vendoring & Node Runtime",
+      "status": "pending"
+    },
+    {
+      "number": "2",
+      "name": "Engine, State & Manifests",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Gate Enforcement & Human Authority",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Execution Modes & Construction",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Bootstrap, CLI, Doctor & Packaging",
+      "status": "pending"
+    },
+    {
+      "number": "6",
+      "name": "Advanced Parity & Fidelity Audit",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 1 of 6 · 0% · executing"
+  },
+  "updated_at": "2026-12-24T17:26:41.072Z"
+}
