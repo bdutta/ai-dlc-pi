@@ -1,0 +1,147 @@
+# Requirements: AI-DLC for Pi and PiG
+
+**Defined:** 2026-12-24
+**Core Value:** Running `/aidlc <request>` in `pi` or `pig` drives the complete AI-DLC lifecycle (5 phases, 33 stages, 14 agents, 11 workflow profiles) with faithful artifacts written to disk, deterministic approval gates enforced, and the ability to resume across sessions.
+
+## v1 Requirements
+
+Requirements for the complete port. Each maps to roadmap phases.
+
+### Core & Runtime
+
+- [ ] **CORE-01**: Upstream `awslabs/aidlc-workflows` `core/` 2.12.x is vendored as a pinned, read-only snapshot with MIT license/attribution preserved.
+- [ ] **CORE-02**: A minimal, enumerated Bun→Node compatibility shim replaces Bun-only APIs (spawn, file I/O, JSONC, TOML, semver, sleep, which, markdown, locks/FFI) so core runs on Node ≥ 22.13 without Bun installed.
+- [ ] **CORE-03**: Golden/differential tests prove Node output equivalence with the Bun reference for engine directives and fingerprint-sensitive functions (markdown rendering, lock behavior, usage records).
+- [ ] **CORE-04**: Upstream release re-vendoring is supported via a documented patch-set and divergence log (no hand edits to core prose/semantics).
+
+### Engine & State
+
+- [ ] **ENGN-01**: Deterministic orchestrator (`aidlc-orchestrate.ts` next/report/status) runs under Node and emits typed directives consumed by the conductor.
+- [ ] **ENGN-02**: The conductor loop forwards engine directives verbatim and invokes `report` after each step, without reinterpreting routing.
+- [ ] **ENGN-03**: All 5 phases / 33 stages / 11 workflow profiles (scopes) / 14 agents / 14 agent knowledge layers are available exactly as upstream (names, order, artifacts, conditional membership from compiled scope-grid).
+- [ ] **ENGN-04**: Stage artifacts (`produces[]`/`consumes[]`, artifact vocabulary) are written to the upstream `aidlc/` workspace layout and validated for required sections/coverage.
+- [ ] **ENGN-05**: Durable on-disk state (`aidlc-state.md`, `intents.json`, audit shards) is the sole source of truth; state re-derives from disk on `session_start` and survives session replacement/compaction.
+- [ ] **ENGN-06**: Resume works across sessions: bare `/aidlc` resumes, open-intent selection, parked workflows, and redo/jump/fresh routes.
+- [ ] **ENGN-07**: Audit trail records stage/gate/tool events with audit-first atomicity and mkdir-based locks with stale-lock handling.
+- [ ] **ENGN-08**: All 6 deterministic sensors run per-stage bindings and surface findings at gates; sensors can be toggled per intent.
+- [ ] **ENGN-09**: Rules/knowledge layers (org/team/project, phases, learnings/practices-discovery) are delivered into stage context and updated at affirmation gates.
+- [ ] **ENGN-10**: The composer (`/aidlc compose`) analyzes requests and proposes scope/depth/test-strategy with human confirmation.
+
+### Gates & Enforcement
+
+- [ ] **GATE-01**: Pre-tool guards (state-transition, plan-approval, reviewer-scope, review-freeze) block violating tool calls via the harness's tool-call seam; all guard members evaluate even after one refuses.
+- [ ] **GATE-02**: Where a guard cannot hard-block on a harness, it is omitted and the gap documented (never shipped as advisory-only).
+- [ ] **GATE-03**: Turn-end continuation drives `next` from the settled-run seam and honors upstream carve-outs, abort handling, and recursion caps.
+- [ ] **GATE-04**: Human-turn/approval authority is minted from host prompt events into the upstream message-record shape; the engine validates message IDs/fingerprints and never accepts LLM-fabricated approvals.
+- [ ] **GATE-05**: Stage rules are delivered to the executing context before each stage (including delegated briefs), not left to prompt convention.
+- [ ] **GATE-06**: Approval gates match upstream patterns (2-option, approve-and-add, final-stage gate, build-and-test loop-back) and require recorded human approval.
+
+### Stages & Execution Modes
+
+- [ ] **EXEC-01**: Inline stages execute in the conductor session with persona/knowledge framing and user interaction.
+- [ ] **EXEC-02**: Subagent, pipeline (2-link reverse-engineering), and mob (user stories) stages execute via child sessions with brief synthesis, rule delivery, completion receipts, and retry/fallback behavior.
+- [ ] **EXEC-03**: Reviewer isolation is enforced by construction (tool allowlist/cwd/worktree) and recorded dispatch/completion ordering matches upstream expectations.
+- [ ] **EXEC-04**: Construction Units work in unit-major and stage-major order; checkpoints, Plan Approval per Unit, walking-skeleton stance, and halt-and-ask on failure are supported.
+- [ ] **EXEC-05**: Swarm/parallel Construction runs dependency-ready Units via child sessions with batch checkpoints and depth budgeting.
+
+### Bootstrap, CLI & Diagnostics
+
+- [ ] **BOOT-01**: `pi aidlc init` in pi and `pig aidlc init` in pig bootstrap a project: write harness-native runtime tree, `aidlc/` workspace, config, state layout, and managed `.gitignore`/`.gitattributes` blocks (with in-session/standalone CLI fallback if CLI contribution is unsupported).
+- [ ] **BOOT-02**: `/aidlc <request>` (or `$aidlc` as required) enters the workflow; flags (`--status`, `--stage`, `--phase`, `--scope`, `--depth`, `--test-strategy`, `--project-type`, `--resume`, `--help`, `--version`, `compose`) are supported.
+- [ ] **BOOT-03**: `/aidlc --doctor` diagnoses the install tree, runtime tree, trust/config, and state version for both harnesses.
+- [ ] **BOOT-04**: Model policy, config flags, provider/trust diagnostics, and onboarding guidance are available per upstream lifecycle.
+
+### Harness Integration & Packaging
+
+- [ ] **HARN-01**: One TypeScript/Node codebase runs as a pi extension (in-process) and a pig extension (isolated Node subprocess via Pi-compatible API), with adapters only for differing events/layout/CLI naming.
+- [ ] **HARN-02**: The package installs via both harness package flows with explicit member listings and passes validation (`pig install --validate-only`, pi equivalent); project-vs-global trust behavior is documented.
+- [ ] **HARN-03**: Interactive question rendering and structured asks work on both harnesses; limits (option counts, message sizes) are measured and enforced.
+- [ ] **HARN-04**: Progress/status surfaces (status line/widgets) show current stage and unit progress where supported.
+
+### Advanced Parity
+
+- [ ] **ADVN-01**: Auxiliary skills (issue-report, knowledge, outcomes-pack, replay, session-cost) are available.
+- [ ] **ADVN-02**: Plugin mechanism (strict-additive plugins: stages/agents/scopes/sensors/contributions) projects and works on pi/pig.
+- [ ] **ADVN-03**: Team/multi-repo support (claims/releases, home claims, multi-repo pipeline chains, worktrees) works on pi/pig.
+
+### Quality & Verification
+
+- [ ] **QUAL-01**: Test suite covers engine differential parity, guard blocking/refusal, resume across fresh sessions, compaction, and delegated execution end-to-end.
+- [ ] **QUAL-02**: A documented divergence log records every harness-forced adaptation with rationale and verification.
+
+## v2 Requirements
+
+Deferred to future release (post-parity hardening).
+
+### Hardening
+
+- **HARD-01**: Performance optimizations for very large monorepos (cached workspace listings, consolidated guard evaluation tuning).
+- **HARD-02**: Additional harness-native UI affordances beyond status surfaces.
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Claude Code / Codex / Cursor / Kiro / opencode / Copilot / OMP ports | Upstream already serves them; project targets pi and pig only |
+| Clean-room engine rewrite | Loses fidelity and doubles maintenance; reuse upstream MIT core |
+| New methodology phases/stages/gates | Fidelity constraint; upstream definitions are authoritative |
+| Requiring Bun on end-user machines | Users have Node ≥ 22.13; Bun kept dev/CI only |
+| Prompt-only gates / free-form AI-decided workflow | Undermines deterministic methodology |
+| Web UI / cloud sync of state | On-disk `aidlc/` workspace is the design; git is sync |
+| Plugin marketplace/distribution infrastructure | Not part of upstream; git+semver suffices |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| CORE-01 | TBD | Pending |
+| CORE-02 | TBD | Pending |
+| CORE-03 | TBD | Pending |
+| CORE-04 | TBD | Pending |
+| ENGN-01 | TBD | Pending |
+| ENGN-02 | TBD | Pending |
+| ENGN-03 | TBD | Pending |
+| ENGN-04 | TBD | Pending |
+| ENGN-05 | TBD | Pending |
+| ENGN-06 | TBD | Pending |
+| ENGN-07 | TBD | Pending |
+| ENGN-08 | TBD | Pending |
+| ENGN-09 | TBD | Pending |
+| ENGN-10 | TBD | Pending |
+| GATE-01 | TBD | Pending |
+| GATE-02 | TBD | Pending |
+| GATE-03 | TBD | Pending |
+| GATE-04 | TBD | Pending |
+| GATE-05 | TBD | Pending |
+| GATE-06 | TBD | Pending |
+| EXEC-01 | TBD | Pending |
+| EXEC-02 | TBD | Pending |
+| EXEC-03 | TBD | Pending |
+| EXEC-04 | TBD | Pending |
+| EXEC-05 | TBD | Pending |
+| BOOT-01 | TBD | Pending |
+| BOOT-02 | TBD | Pending |
+| BOOT-03 | TBD | Pending |
+| BOOT-04 | TBD | Pending |
+| HARN-01 | TBD | Pending |
+| HARN-02 | TBD | Pending |
+| HARN-03 | TBD | Pending |
+| HARN-04 | TBD | Pending |
+| ADVN-01 | TBD | Pending |
+| ADVN-02 | TBD | Pending |
+| ADVN-03 | TBD | Pending |
+| QUAL-01 | TBD | Pending |
+| QUAL-02 | TBD | Pending |
+
+**Coverage:**
+- v1 requirements: 38 total
+- Mapped to phases: 0
+- Unmapped: 38 ⚠️
+
+---
+*Requirements defined: 2026-12-24*
+*Last updated: 2026-12-24 after initial definition*
