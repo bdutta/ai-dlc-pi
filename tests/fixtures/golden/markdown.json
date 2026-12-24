@@ -1,0 +1,32 @@
+{
+  "corpus": [
+    "# Heading One\n\nA paragraph with **bold**, *emphasis*, `inline code`, ~~strike~~, [link](https://example.test \"Title\"), and ![alt](img.png \"ImgTitle\").\n",
+    "- alpha\n- beta\n- gamma\n\n1. first\n2. second\n",
+    "> A quoted paragraph\n> with two lines.\n",
+    "```ts\nconst answer = 42;\nconsole.log(answer);\n```\n",
+    "| Name | Value |\n| --- | --- |\n| alpha | 1 |\n| beta | 2 |\n",
+    "---\n\n<div>raw block</div>\n",
+    "Paragraph with <span>inline html</span> and a hard\nline break.\n",
+    "Setext Heading\n===\n\nSub Heading\n---\n\nEnd.\n"
+  ],
+  "html": {
+    "0": "<h1>Heading One</h1>\n<p>A paragraph with <strong>bold</strong>, <em>emphasis</em>, <code>inline code</code>, <del>strike</del>, <a href=\"https://example.test\" title=\"Title\">link</a>, and <img src=\"img.png\" alt=\"alt\" title=\"ImgTitle\" />.</p>\n",
+    "1": "<ul>\n<li>alpha</li>\n<li>beta</li>\n<li>gamma</li>\n</ul>\n<ol>\n<li>first</li>\n<li>second</li>\n</ol>\n",
+    "2": "<blockquote>\n<p>A quoted paragraph\nwith two lines.</p>\n</blockquote>\n",
+    "3": "<pre><code class=\"language-ts\">const answer = 42;\nconsole.log(answer);\n</code></pre>\n",
+    "4": "<table>\n<thead>\n<tr><th>Name</th><th>Value</th></tr>\n</thead>\n<tbody>\n<tr><td>alpha</td><td>1</td></tr>\n<tr><td>beta</td><td>2</td></tr>\n</tbody>\n</table>\n",
+    "5": "<hr />\n<div>raw block</div>\n",
+    "6": "<p>Paragraph with <span>inline html</span> and a hard\nline break.</p>\n",
+    "7": "<h1>Setext Heading</h1>\n<h2>Sub Heading</h2>\n<p>End.</p>\n"
+  },
+  "render": {
+    "0": "H1(\"Heading One\")P(\"A paragraph with \"S(\"bold\")\", \"E(\"emphasis\")\", \"c(\"inline code\")\", \"K(\"strike\")\", \"A[https://example.test|Title](\"link\")\", and \"G[img.png|ImgTitle](\"alt\")\".\")",
+    "1": "L[0,](I(\"alpha\")I(\"beta\")I(\"gamma\"))L[1,1](I(\"first\")I(\"second\"))",
+    "2": "Q(P(\"A quoted paragraph\"\n\"with two lines.\"))",
+    "3": "C[ts](\"const answer = 42;\"\"\n\"\"console.log(answer);\"\"\n\")",
+    "4": "T(TH(TR(THC(\"Name\")THC(\"Value\")))TB(TR(TDC(\"alpha\")TDC(\"1\"))TR(TDC(\"beta\")TDC(\"2\"))))",
+    "5": "HRX(\"<div>raw block</div>\"\"\n\")",
+    "6": "P(\"Paragraph with \"\"<span>\"\"inline html\"\"</span>\"\" and a hard\"\n\"line break.\")",
+    "7": "H1(\"Setext Heading\")H2(\"Sub Heading\")P(\"End.\")"
+  }
+}

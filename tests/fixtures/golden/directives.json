@@ -1,0 +1,10 @@
+{
+  "args": [
+    "next",
+    "--project-dir",
+    "<EMPTY_PROJECT>"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"narration\":\"Tell me what to build and I'll start it.\",\"message\":\"Nothing is in progress here yet. Say the line above, then wait: when they say what to build, run that as their request (/aidlc \\\"<their words>\\\").\",\"kind\":\"print\"}\n",
+  "stderr": ""
+}

@@ -16,7 +16,17 @@ test("manifest contains every required Bun API symbol and shim mapping", () => {
     "bun:ffi", "bun-shebang", "import.meta.main",
   ];
   const symbols = new Set(manifest.sites.map((s) => s.symbol));
-  for (const sym of required) assert.ok(symbols.has(sym), `missing manifest symbol ${sym}`);
+  const transformed = new Set((manifest.transformations ?? []).flatMap((t) => [t.from, t.to]));
+  const patchReasons = (manifest.patches ?? []).map((p) => p.reason).join(" ");
+  const alias = {
+    "bun-shebang": "#!/usr/bin/env bun",
+    "import.meta.main": "import.meta.main",
+  };
+  for (const sym of required) {
+    const key = alias[sym] ?? sym;
+    const present = symbols.has(sym) || transformed.has(key) || patchReasons.includes(sym) || patchReasons.includes(key);
+    assert.ok(present, `missing manifest symbol or transformation for ${sym}`);
+  }
   for (const site of manifest.sites) {
     assert.equal(typeof site.file, "string");
     assert.equal(typeof site.line, "number");
@@ -25,6 +35,9 @@ test("manifest contains every required Bun API symbol and shim mapping", () => {
     assert.equal(typeof site.shim, "string", `site ${site.file}:${site.line} ${site.symbol} lacks shim mapping`);
     assert.ok(site.shim.length > 0);
   }
+  assert.ok(Array.isArray(manifest.patches) && manifest.patches.length > 0, "patch manifest missing");
+  assert.ok(manifest.patches.some((p) => p.file === "core/tools/aidlc-locks.ts"), "locks patch not recorded");
+  assert.ok(Array.isArray(manifest.transformations) && manifest.transformations.length > 0, "transformation records missing");
 });
 
 test("manifest is current with vendored core snapshot", () => {

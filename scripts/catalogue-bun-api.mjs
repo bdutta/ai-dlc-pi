@@ -116,22 +116,29 @@ export function scan() {
     shim_map: Object.fromEntries(Object.entries(SHIM_MAP).sort(([a], [b]) => a.localeCompare(b))),
     sites,
     patches: [],
+    transformations: [],
   };
 }
 
-function existingPatches() {
-  if (!existsSync(MANIFEST_PATH)) return [];
+function existingManifestExtras() {
+  if (!existsSync(MANIFEST_PATH)) return { patches: [], transformations: [] };
   try {
-    return JSON.parse(readFileSync(MANIFEST_PATH, "utf8")).patches ?? [];
+    const prev = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+    return {
+      patches: prev.patches ?? [],
+      transformations: prev.transformations ?? [],
+    };
   } catch {
-    return [];
+    return { patches: [], transformations: [] };
   }
 }
 
 const isDirect = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isDirect) {
   const manifest = scan();
-  manifest.patches = existingPatches();
+  const extras = existingManifestExtras();
+  manifest.patches = extras.patches;
+  manifest.transformations = extras.transformations;
   const out = JSON.stringify(manifest, null, 2) + "\n";
   if (process.argv.includes("--write")) {
     writeFileSync(MANIFEST_PATH, out);

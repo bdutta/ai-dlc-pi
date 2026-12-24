@@ -1,0 +1,271 @@
+{
+  "transcriptRows": [
+    {
+      "type": "assistant",
+      "uuid": "u1",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "message": {
+        "id": "m1",
+        "role": "assistant",
+        "model": "claude-sonnet-4-5",
+        "usage": {
+          "input_tokens": 1000,
+          "output_tokens": 200,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 500
+        }
+      }
+    },
+    {
+      "type": "assistant",
+      "uuid": "u2",
+      "timestamp": "2026-01-01T00:01:00.000Z",
+      "message": {
+        "id": "m2",
+        "role": "assistant",
+        "model": "claude-sonnet-4-5",
+        "usage": {
+          "input_tokens": 500,
+          "output_tokens": 100,
+          "cache_creation_input_tokens": 100,
+          "cache_read_input_tokens": 200
+        }
+      }
+    }
+  ],
+  "ledger": {
+    "schemaVersion": 3,
+    "cursors": {
+      "<USAGE_PROJECT>/transcript.jsonl": {
+        "lastUuid": "u2",
+        "lastTimestamp": "2026-01-01T00:01:00.000Z",
+        "lastMessageId": "m2",
+        "byteOffset": 507
+      }
+    },
+    "totals": {
+      "tokens": {
+        "input": 1500,
+        "output": 300,
+        "cacheCreate5m": 100,
+        "cacheCreate1h": 0,
+        "cacheRead": 700
+      },
+      "usd": 0.009585
+    },
+    "byStage": {
+      "requirements-analysis": {
+        "totals": {
+          "tokens": {
+            "input": 1500,
+            "output": 300,
+            "cacheCreate5m": 100,
+            "cacheCreate1h": 0,
+            "cacheRead": 700
+          },
+          "usd": 0.009585
+        },
+        "byModel": {
+          "sonnet-4-5": {
+            "tokens": {
+              "input": 1500,
+              "output": 300,
+              "cacheCreate5m": 100,
+              "cacheCreate1h": 0,
+              "cacheRead": 700
+            },
+            "usd": 0.009585
+          }
+        },
+        "byAgent": {
+          "main": {
+            "tokens": {
+              "input": 1500,
+              "output": 300,
+              "cacheCreate5m": 100,
+              "cacheCreate1h": 0,
+              "cacheRead": 700
+            },
+            "usd": 0.009585
+          }
+        }
+      }
+    },
+    "byModel": {
+      "sonnet-4-5": {
+        "tokens": {
+          "input": 1500,
+          "output": 300,
+          "cacheCreate5m": 100,
+          "cacheCreate1h": 0,
+          "cacheRead": 700
+        },
+        "usd": 0.009585
+      }
+    },
+    "byAgent": {
+      "main": {
+        "tokens": {
+          "input": 1500,
+          "output": 300,
+          "cacheCreate5m": 100,
+          "cacheCreate1h": 0,
+          "cacheRead": 700
+        },
+        "usd": 0.009585
+      }
+    },
+    "workflows": {
+      "workflow-fixture": {
+        "totals": {
+          "tokens": {
+            "input": 1500,
+            "output": 300,
+            "cacheCreate5m": 100,
+            "cacheCreate1h": 0,
+            "cacheRead": 700
+          },
+          "usd": 0.009585
+        },
+        "byStage": {
+          "requirements-analysis": {
+            "totals": {
+              "tokens": {
+                "input": 1500,
+                "output": 300,
+                "cacheCreate5m": 100,
+                "cacheCreate1h": 0,
+                "cacheRead": 700
+              },
+              "usd": 0.009585
+            },
+            "byModel": {
+              "sonnet-4-5": {
+                "tokens": {
+                  "input": 1500,
+                  "output": 300,
+                  "cacheCreate5m": 100,
+                  "cacheCreate1h": 0,
+                  "cacheRead": 700
+                },
+                "usd": 0.009585
+              }
+            },
+            "byAgent": {
+              "main": {
+                "tokens": {
+                  "input": 1500,
+                  "output": 300,
+                  "cacheCreate5m": 100,
+                  "cacheCreate1h": 0,
+                  "cacheRead": 700
+                },
+                "usd": 0.009585
+              }
+            }
+          }
+        },
+        "byModel": {
+          "sonnet-4-5": {
+            "tokens": {
+              "input": 1500,
+              "output": 300,
+              "cacheCreate5m": 100,
+              "cacheCreate1h": 0,
+              "cacheRead": 700
+            },
+            "usd": 0.009585
+          }
+        },
+        "byAgent": {
+          "main": {
+            "tokens": {
+              "input": 1500,
+              "output": 300,
+              "cacheCreate5m": 100,
+              "cacheCreate1h": 0,
+              "cacheRead": 700
+            },
+            "usd": 0.009585
+          }
+        },
+        "sessions": {
+          "session-fixture": {
+            "totals": {
+              "tokens": {
+                "input": 1500,
+                "output": 300,
+                "cacheCreate5m": 100,
+                "cacheCreate1h": 0,
+                "cacheRead": 700
+              },
+              "usd": 0.009585
+            },
+            "byStage": {
+              "requirements-analysis": {
+                "totals": {
+                  "tokens": {
+                    "input": 1500,
+                    "output": 300,
+                    "cacheCreate5m": 100,
+                    "cacheCreate1h": 0,
+                    "cacheRead": 700
+                  },
+                  "usd": 0.009585
+                },
+                "byModel": {
+                  "sonnet-4-5": {
+                    "tokens": {
+                      "input": 1500,
+                      "output": 300,
+                      "cacheCreate5m": 100,
+                      "cacheCreate1h": 0,
+                      "cacheRead": 700
+                    },
+                    "usd": 0.009585
+                  }
+                },
+                "byAgent": {
+                  "main": {
+                    "tokens": {
+                      "input": 1500,
+                      "output": 300,
+                      "cacheCreate5m": 100,
+                      "cacheCreate1h": 0,
+                      "cacheRead": 700
+                    },
+                    "usd": 0.009585
+                  }
+                }
+              }
+            },
+            "byModel": {
+              "sonnet-4-5": {
+                "tokens": {
+                  "input": 1500,
+                  "output": 300,
+                  "cacheCreate5m": 100,
+                  "cacheCreate1h": 0,
+                  "cacheRead": 700
+                },
+                "usd": 0.009585
+              }
+            },
+            "byAgent": {
+              "main": {
+                "tokens": {
+                  "input": 1500,
+                  "output": 300,
+                  "cacheCreate5m": 100,
+                  "cacheCreate1h": 0,
+                  "cacheRead": 700
+                },
+                "usd": 0.009585
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

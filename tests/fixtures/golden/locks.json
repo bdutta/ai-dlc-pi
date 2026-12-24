@@ -1,0 +1,13 @@
+{
+  "identity": "<LOCK_PROJECT>\u0000__workspace__",
+  "lockDir": "/tmp/.aidlc-audit-01756c46.lock",
+  "acquired": true,
+  "owner": {
+    "pid": "<pid>",
+    "startedAtMs": "<ms>",
+    "reapLiveOwnerAfterStale": true,
+    "hasToken": true,
+    "processGeneration": "<generation>"
+  },
+  "heldAfterRelease": false
+}
