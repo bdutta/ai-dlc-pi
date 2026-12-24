@@ -446,6 +446,9 @@ function rulesDir(): string {
   if (existsSync(projectRules)) return projectRules;
   const moduleRules = join(__FILE_DIR, "..", "..", ...MEMORY_SEGMENTS);
   if (existsSync(moduleRules)) return moduleRules;
+  // Node/vendored-source fallback: the repository snapshot keeps the method at core/memory.
+  const sourceRules = join(__FILE_DIR, "..", "memory");
+  if (existsSync(sourceRules)) return sourceRules;
   return resolveDistributionPath(MEMORY_SEGMENTS);
 }
 
