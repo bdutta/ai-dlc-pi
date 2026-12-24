@@ -125,9 +125,14 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
+**Wave 1**
 - [ ] 05-01: Bootstrap CLI (`pi aidlc init` / `pig aidlc init`) and in-session fallback
 - [ ] 05-02: `/aidlc` command surface, flags, and question rendering limits
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 05-03: Doctor, config lifecycle, onboarding, and model policy diagnostics
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 05-04: Packaging, trust validation, and progress/status surfaces
 
 ### Phase 6: Advanced Parity & Fidelity Audit
