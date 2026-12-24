@@ -44,7 +44,7 @@ export function initProject(opts: { projectDir: string; harness?: "pi" | "pig"; 
   mkdirSync(join(projectDir, "aidlc"), { recursive: true });
 
   const settingsPath = join(projectDir, "aidlc.settings.json");
-  const defaults = { schemaVersion: 1, harness, scope: "feature", depth: "standard", testStrategy: "standard" };
+  const defaults = { schemaVersion: 1 };
   const existingSettings = existsSync(settingsPath) ? readFileSync(settingsPath, "utf8") : null;
   const merged = mergeJsonDefaults(existingSettings, defaults);
   if (!existingSettings) { writeFileSync(settingsPath, merged.text); created.push("aidlc.settings.json"); }

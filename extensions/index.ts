@@ -28,6 +28,11 @@ import * as onboarding from "./commands/onboarding.ts";
 import * as packaging from "./adapters/packaging.ts";
 import * as status from "./adapters/status.ts";
 import { runAidlcCommand, parseAidlcArgs } from "./commands/aidlc-command.ts";
+import * as composer from "./adapters/composer.ts";
+import * as skills from "./adapters/skills.ts";
+import * as plugins from "./adapters/plugins.ts";
+import * as team from "./adapters/team.ts";
+import * as worktrees from "./adapters/worktrees.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -232,5 +237,10 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
     onboarding: { onboardingGuidance: onboarding.onboardingGuidance },
     packaging: { packageInventory: packaging.packageInventory, validatePackage: packaging.validatePackage, trustGuidance: packaging.trustGuidance },
     status: { progressSummary: status.progressSummary, formatStatusLine: status.formatStatusLine, pushStatusToHost: status.pushStatusToHost, statusWidgetLines: status.statusWidgetLines },
+    composer: { proposePlan: composer.proposePlan, formatComposerAsk: composer.formatComposerAsk, confirmComposerProposal: composer.confirmComposerProposal, applyConfirmedProposal: composer.applyConfirmedProposal },
+    skills: { AUXILIARY_SKILL_IDS: skills.AUXILIARY_SKILL_IDS, listAuxiliarySkills: skills.listAuxiliarySkills, getAuxiliarySkill: skills.getAuxiliarySkill, validateAuxiliarySkills: skills.validateAuxiliarySkills },
+    plugins: { PLUGIN_CONTRIBUTIONS: plugins.PLUGIN_CONTRIBUTIONS, discoverPlugins: plugins.discoverPlugins, validatePlugin: plugins.validatePlugin, createPluginTemplate: plugins.createPluginTemplate, projectPluginForHarness: plugins.projectPluginForHarness, applyPluginProjection: plugins.applyPluginProjection },
+    team: { claimRefs: team.claimRefs, planRefs: team.planRefs, resolveHomeLocation: team.resolveHomeLocation, claimsOnBranchesFor: team.claimsOnBranchesFor, unitLikelyReposFor: team.unitLikelyReposFor, unitDependenciesFrom: team.unitDependenciesFrom, createClaimReceipt: team.createClaimReceipt, releaseClaim: team.releaseClaim, listClaims: team.listClaims, homeClaimGuidance: team.homeClaimGuidance, multiRepoPipelinePlan: team.multiRepoPipelinePlan },
+    worktrees: { worktreePathFor: worktrees.worktreePathFor, assertWorktreeSafety: worktrees.assertWorktreeSafety, createUnitWorktree: worktrees.createUnitWorktree, removeUnitWorktree: worktrees.removeUnitWorktree, stagedLandingClashCheck: worktrees.stagedLandingClashCheck, pipelineWorktreePlan: worktrees.pipelineWorktreePlan },
   };
 }

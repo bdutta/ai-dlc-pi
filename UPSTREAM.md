@@ -13,7 +13,8 @@ enumerated runtime-compatibility seams recorded in `core-compat-manifest.json` (
 sites, `bun:ffi` replacements, entry shebangs, and `import.meta.main` guards). Stage names,
 gate semantics, methodology prose, agents, scopes, knowledge layers, sensors, and templates must
 not be edited locally. Any harness adaptation belongs in adapter/manifest seams outside `core/`
-or must be recorded in the project divergence log (Phase 6).
+or must be recorded in `docs/DIVERGENCE-LOG.md`.
 
-Re-vendoring: replace `core/` with the next pinned upstream snapshot, re-apply the enumerated
-patch set from `core-compat-manifest.json`, and re-run the differential tests.
+Re-vendoring: follow `docs/REVENDOR.md` and `scripts/revendor.mjs`; replace `core/` with the next pinned
+upstream snapshot, re-apply the enumerated patch set from `core-compat-manifest.json`, and re-run the
+differential tests.
