@@ -1,0 +1,43 @@
+import { detectHarness } from "./adapters/host.ts";
+import { runSmokeCommand, EXTENSION_NAME } from "./commands/smoke.ts";
+
+interface PiLikeHost {
+  registerCommand?: (name: string, options: {
+    description?: string;
+    handler: (args: string | string[], ctx?: any) => Promise<string | void> | string | void;
+  }) => void;
+  registerTool?: (tool: Record<string, unknown>) => void;
+  on?: (event: string, handler: (...args: any[]) => any) => void;
+}
+
+export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string; host?: string }) {
+  const manifest = detectHarness(process.env, ctx);
+  const emit = async (text: string, callCtx?: any): Promise<string> => {
+    if (callCtx?.ui?.notify) callCtx.ui.notify(text, "info");
+    return text;
+  };
+
+  pi.registerCommand?.(EXTENSION_NAME, {
+    description: "AI-DLC workflow entry point (Phase 1 smoke command)",
+    handler: async (args, callCtx) => {
+      const result = runSmokeCommand(args, manifest.name);
+      return emit(result.output, callCtx);
+    },
+  });
+
+  pi.registerTool?.({
+    name: "aidlc_smoke",
+    description: "Report the AI-DLC extension version and detected harness",
+    parameters: { type: "object", properties: {}, additionalProperties: false },
+    execute: async () => ({
+      output: runSmokeCommand("smoke", manifest.name).output,
+      harness: manifest.name,
+    }),
+  });
+
+  pi.on?.("session_start", async () => {
+    // Phase 1: no durable state yet. Later phases re-derive workflow context from disk here.
+  });
+
+  return { name: EXTENSION_NAME, harness: manifest.name, manifest };
+}
