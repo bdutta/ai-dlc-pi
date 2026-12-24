@@ -13,6 +13,8 @@ import * as guardGaps from "./adapters/guard-gaps.ts";
 import * as continuation from "./adapters/continuation.ts";
 import * as humanTurn from "./adapters/human-turn.ts";
 import * as approval from "./adapters/approval.ts";
+import * as ruleDelivery from "./adapters/rule-delivery.ts";
+import * as gatePatterns from "./adapters/gate-patterns.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -149,6 +151,18 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       validateApproval: approval.validateApproval,
       requireRecordedApproval: approval.requireRecordedApproval,
       messageFingerprint: approval.messageFingerprint,
+    },
+    ruleDelivery: {
+      prepareStageContext: ruleDelivery.prepareStageContext,
+      prepareDelegatedBrief: ruleDelivery.prepareDelegatedBrief,
+      rulesHeldForStage: ruleDelivery.rulesHeldForStage,
+      ensureRulesBeforeStage: ruleDelivery.ensureRulesBeforeStage,
+    },
+    gatePatterns: {
+      classifyGatePattern: gatePatterns.classifyGatePattern,
+      expectedGateChoices: gatePatterns.expectedGateChoices,
+      validateGatePattern: gatePatterns.validateGatePattern,
+      gateTransitionForChoice: gatePatterns.gateTransitionForChoice,
     },
   };
 }
