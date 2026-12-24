@@ -12,7 +12,7 @@ Build a faithful TypeScript/Node port of `awslabs/aidlc-workflows` 2.12.x for th
 
 - [x] **Phase 1: Core Vendoring & Node Runtime** - Vendor upstream core 2.12.x, build Bun→Node shim, prove equivalence, scaffold one dual-harness extension codebase (completed 2026-12-24)
 - [x] **Phase 2: Engine, State & Manifests** - Deterministic orchestrator/conductor, all stages/scopes/agents, artifacts, audit, sensors, rules, cross-session resume (completed 2026-12-25)
-- [ ] **Phase 3: Gate Enforcement & Human Authority** - Blocking pre-tool guards, settled-run continuation, human-turn records, rules delivery, upstream gate patterns
+- [x] **Phase 3: Gate Enforcement & Human Authority** - Blocking pre-tool guards, settled-run continuation, human-turn records, rules delivery, upstream gate patterns (completed 2026-12-25)
 - [ ] **Phase 4: Execution Modes & Construction** - Inline/subagent/pipeline/mob via child sessions, reviewer isolation, Units/checkpoints/swarm
 - [ ] **Phase 5: Bootstrap, CLI, Doctor & Packaging** - `pi/pig aidlc init`, `/aidlc` flags, doctor/config/onboarding, install+validation on both harnesses, UI surfaces
 - [ ] **Phase 6: Advanced Parity & Fidelity Audit** - Composer, auxiliary skills, plugins, team/multi-repo, full test suite, divergence log, re-vendor process
@@ -76,18 +76,18 @@ Plans:
   3. Gate approvals require a recorded human turn/message record; LLM-fabricated approval is rejected.
   4. Any guard that cannot hard-block is omitted with a documented gap, never shipped advisory-only.
   5. All upstream gate patterns (2-option, approve-and-add, final-stage, build-and-test loop-back) behave as specified.
-**Plans**: 4 plans
+**Plans**: 4/4 plans complete
 
 Plans:
 **Wave 1**
-- [ ] 03-01: Consolidated blocking tool-call guard handler and guard-member evaluation semantics
+- [x] 03-01: Consolidated blocking tool-call guard handler and guard-member evaluation semantics
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 03-02: Settled-run continuation hook with carve-outs and recursion caps
-- [ ] 03-03: Human-turn/message-record minting and approval validation chain
+- [x] 03-02: Settled-run continuation hook with carve-outs and recursion caps
+- [x] 03-03: Human-turn/message-record minting and approval validation chain
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 03-04: Rule delivery to executing contexts and gate-pattern verification tests
+- [x] 03-04: Rule delivery to executing contexts and gate-pattern verification tests
 
 ### Phase 4: Execution Modes & Construction
 **Goal**: Every stage execution mode (inline, subagent, pipeline, mob) and Construction workflow (Units, checkpoints, swarm) runs faithfully using child sessions with real isolation and receipts.
@@ -152,7 +152,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Core Vendoring & Node Runtime | 3/3 | Complete    | 2026-12-24 |
 | 2. Engine, State & Manifests | 5/5 | Complete    | 2026-12-25 |
-| 3. Gate Enforcement & Human Authority | 0/4 | Not started | - |
+| 3. Gate Enforcement & Human Authority | 4/4 | Complete    | 2026-12-25 |
 | 4. Execution Modes & Construction | 0/4 | Not started | - |
 | 5. Bootstrap, CLI, Doctor & Packaging | 0/4 | Not started | - |
 | 6. Advanced Parity & Fidelity Audit | 0/4 | Not started | - |

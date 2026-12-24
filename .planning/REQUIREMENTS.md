@@ -29,12 +29,12 @@ Requirements for the complete port. Each maps to roadmap phases.
 
 ### Gates & Enforcement
 
-- [ ] **GATE-01**: Pre-tool guards (state-transition, plan-approval, reviewer-scope, review-freeze) block violating tool calls via the harness's tool-call seam; all guard members evaluate even after one refuses.
-- [ ] **GATE-02**: Where a guard cannot hard-block on a harness, it is omitted and the gap documented (never shipped as advisory-only).
-- [ ] **GATE-03**: Turn-end continuation drives `next` from the settled-run seam and honors upstream carve-outs, abort handling, and recursion caps.
-- [ ] **GATE-04**: Human-turn/approval authority is minted from host prompt events into the upstream message-record shape; the engine validates message IDs/fingerprints and never accepts LLM-fabricated approvals.
-- [ ] **GATE-05**: Stage rules are delivered to the executing context before each stage (including delegated briefs), not left to prompt convention.
-- [ ] **GATE-06**: Approval gates match upstream patterns (2-option, approve-and-add, final-stage gate, build-and-test loop-back) and require recorded human approval.
+- [x] **GATE-01**: Pre-tool guards (state-transition, plan-approval, reviewer-scope, review-freeze) block violating tool calls via the harness's tool-call seam; all guard members evaluate even after one refuses.
+- [x] **GATE-02**: Where a guard cannot hard-block on a harness, it is omitted and the gap documented (never shipped as advisory-only).
+- [x] **GATE-03**: Turn-end continuation drives `next` from the settled-run seam and honors upstream carve-outs, abort handling, and recursion caps.
+- [x] **GATE-04**: Human-turn/approval authority is minted from host prompt events into the upstream message-record shape; the engine validates message IDs/fingerprints and never accepts LLM-fabricated approvals.
+- [x] **GATE-05**: Stage rules are delivered to the executing context before each stage (including delegated briefs), not left to prompt convention.
+- [x] **GATE-06**: Approval gates match upstream patterns (2-option, approve-and-add, final-stage gate, build-and-test loop-back) and require recorded human approval.
 
 ### Stages & Execution Modes
 
@@ -112,12 +112,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ENGN-08 | Phase 2 | Complete |
 | ENGN-09 | Phase 2 | Complete |
 | ENGN-10 | Phase 6 | Pending |
-| GATE-01 | Phase 3 | Pending |
-| GATE-02 | Phase 3 | Pending |
-| GATE-03 | Phase 3 | Pending |
-| GATE-04 | Phase 3 | Pending |
-| GATE-05 | Phase 3 | Pending |
-| GATE-06 | Phase 3 | Pending |
+| GATE-01 | Phase 3 | Complete |
+| GATE-02 | Phase 3 | Complete |
+| GATE-03 | Phase 3 | Complete |
+| GATE-04 | Phase 3 | Complete |
+| GATE-05 | Phase 3 | Complete |
+| GATE-06 | Phase 3 | Complete |
 | EXEC-01 | Phase 4 | Pending |
 | EXEC-02 | Phase 4 | Pending |
 | EXEC-03 | Phase 4 | Pending |

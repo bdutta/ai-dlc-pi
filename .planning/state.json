@@ -16,7 +16,7 @@
     {
       "number": "3",
       "name": "Gate Enforcement & Human Authority",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "4",
@@ -36,8 +36,8 @@
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 3 of 6 · 33% · executing"
+    "label": "Advance to the next step (plan phase 4)",
+    "reason": "Phase 4 of 6 — needs a plan"
   },
-  "updated_at": "2026-12-24T19:13:23.173Z"
+  "updated_at": "2026-12-24T19:17:57.338Z"
 }
