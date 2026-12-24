@@ -53,10 +53,17 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
+**Wave 1**
 - [ ] 02-01: Wire orchestrator, directive contract, conductor loop, and harness manifests (pi/pig)
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 02-02: Port stage graph/scope-grid compilation and validate all 33 stages, 11 scopes, 14 agents
 - [ ] 02-03: Artifact writing, validation, and workspace runtime tree layout
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 02-04: State machine, audit-first persistence, locks, and session lifecycle (resume/compaction)
+
+**Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 02-05: Sensors, rules/knowledge delivery, and gate ritual plumbing
 
 ### Phase 3: Gate Enforcement & Human Authority
