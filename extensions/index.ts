@@ -8,6 +8,8 @@ import { createSessionAdapter } from "./adapters/session.ts";
 import * as rules from "./adapters/rules.ts";
 import * as sensors from "./adapters/sensors.ts";
 import * as gates from "./adapters/gates.ts";
+import * as guards from "./adapters/guards.ts";
+import * as guardGaps from "./adapters/guard-gaps.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -44,6 +46,7 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
   });
 
   const session = createSessionAdapter();
+  pi.on?.("tool_call", guards.createToolCallGuardHandler());
   pi.on?.("session_start", async (event?: any, callCtx?: any) => {
     const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
     const sessionId = String(event?.sessionId ?? event?.session_id ?? callCtx?.sessionId ?? "session");
@@ -116,6 +119,12 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       resolveGateState: gates.resolveGateState,
       presentGate: gates.presentGate,
       sensorGateFindings: gates.sensorGateFindings,
+    },
+    guards: {
+      evaluateToolCallGuard: guards.evaluateToolCallGuard,
+      createToolCallGuardHandler: guards.createToolCallGuardHandler,
+      REGISTERED_GUARDS: guardGaps.REGISTERED_GUARDS,
+      GUARD_GAPS: guardGaps.GUARD_GAPS,
     },
   };
 }
