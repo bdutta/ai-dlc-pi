@@ -20,6 +20,14 @@ import * as dispatcher from "./adapters/dispatcher.ts";
 import * as reviewerDispatch from "./adapters/reviewer-dispatch.ts";
 import * as construction from "./adapters/construction.ts";
 import * as swarm from "./adapters/swarm.ts";
+import * as bootstrap from "./adapters/bootstrap.ts";
+import * as questions from "./adapters/questions.ts";
+import * as doctor from "./adapters/doctor.ts";
+import * as config from "./adapters/config.ts";
+import * as onboarding from "./commands/onboarding.ts";
+import * as packaging from "./adapters/packaging.ts";
+import * as status from "./adapters/status.ts";
+import { runAidlcCommand, parseAidlcArgs } from "./commands/aidlc-command.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -38,9 +46,15 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
   };
 
   pi.registerCommand?.(EXTENSION_NAME, {
-    description: "AI-DLC workflow entry point (Phase 1 smoke command)",
+    description: "AI-DLC workflow entry point",
     handler: async (args, callCtx) => {
-      const result = runSmokeCommand(args, manifest.name);
+      const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
+      const raw = Array.isArray(args) ? args : String(args ?? "");
+      const text = Array.isArray(raw) ? raw.join(" ") : raw;
+      if (text.trim() === "smoke") {
+        return emit(runSmokeCommand("smoke", manifest.name).output, callCtx);
+      }
+      const result = await runAidlcCommand(text, { projectDir, harness: manifest.name, env: process.env });
       return emit(result.output, callCtx);
     },
   });
@@ -60,7 +74,10 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
   pi.on?.("session_start", async (event?: any, callCtx?: any) => {
     const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
     const sessionId = String(event?.sessionId ?? event?.session_id ?? callCtx?.sessionId ?? "session");
-    return session.onSessionStart({ projectDir, sessionId });
+    const ctxResult = session.onSessionStart({ projectDir, sessionId });
+    const summary = status.progressSummary(projectDir);
+    status.pushStatusToHost(callCtx, summary);
+    return ctxResult;
   });
   pi.on?.("session_before_compact", async (event?: any, callCtx?: any) => {
     const projectDir = callCtx?.cwd ?? callCtx?.projectDir ?? process.cwd();
@@ -207,5 +224,13 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       evaluateCheckpointOutcome: construction.evaluateCheckpointOutcome,
       formatHaltAndAsk: construction.formatHaltAndAsk,
     },
+    bootstrap: { initProject: bootstrap.initProject, writeManagedBlock: bootstrap.writeManagedBlock, MANAGED_MARKERS: bootstrap.MANAGED_MARKERS },
+    questions: { limitsForHarness: questions.limitsForHarness, normalizeQuestion: questions.normalizeQuestion, renderStructuredQuestion: questions.renderStructuredQuestion, renderNumberedFallback: questions.renderNumberedFallback, validateQuestion: questions.validateQuestion },
+    command: { parseAidlcArgs, runAidlcCommand },
+    doctor: { runDoctor: doctor.runDoctor, formatDoctorReport: doctor.formatDoctorReport },
+    config: { getConfig: config.getConfig, setConfig: config.setConfig, listConfig: config.listConfig, configDiagnostics: config.configDiagnostics },
+    onboarding: { onboardingGuidance: onboarding.onboardingGuidance },
+    packaging: { packageInventory: packaging.packageInventory, validatePackage: packaging.validatePackage, trustGuidance: packaging.trustGuidance },
+    status: { progressSummary: status.progressSummary, formatStatusLine: status.formatStatusLine, pushStatusToHost: status.pushStatusToHost, statusWidgetLines: status.statusWidgetLines },
   };
 }
