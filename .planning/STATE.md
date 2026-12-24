@@ -75,6 +75,7 @@ None yet.
 - Phase 1 `gsd-phase-researcher`, `gsd-pattern-mapper`, and `gsd-plan-checker` dispatch failed with role child error; 01-RESEARCH.md, 01-VALIDATION.md, and 01-01..03-PLAN.md were produced inline with deterministic probes (`verify-failure-directions` ok, `gap-analysis.plan-post` 4/4 covered). Re-run plan-checker when roles are available.
 - Phase 1 execute-phase `gsd-executor`/`gsd-verifier`/code-review role dispatch unavailable (role child error); tasks executed inline, summaries + VERIFICATION.md produced with full test evidence (28/28 pass). PiG validate-only live load passed; native-`pi` binary check remains manual because local `pi` symlinks to `pig`.
 - Phase 1 completion warning: SECURITY.md missing — `/gsd:secure-phase 1` has not run (verify:post non-blocking). Run it when security audit is needed.
+- Phase 2 execute-phase `gsd-executor`/`gsd-verifier`/code-review dispatch unavailable; executed inline with 75/75 tests passing and VERIFICATION.md passed. `node core/tools/aidlc-graph.ts compile --check` passes. SECURITY.md missing warning also applies to Phase 2 (`/gsd:secure-phase 2`).
 
 ## Deferred Items
 
