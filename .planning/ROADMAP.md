@@ -79,9 +79,14 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
+**Wave 1**
 - [ ] 03-01: Consolidated blocking tool-call guard handler and guard-member evaluation semantics
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 03-02: Settled-run continuation hook with carve-outs and recursion caps
 - [ ] 03-03: Human-turn/message-record minting and approval validation chain
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 03-04: Rule delivery to executing contexts and gate-pattern verification tests
 
 ### Phase 4: Execution Modes & Construction
