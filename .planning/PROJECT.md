@@ -8,13 +8,21 @@ A TypeScript/Node extension that brings the full AWS AI-DLC (AI-Driven Developme
 
 Running `/aidlc <request>` in `pi` or `pig` drives the complete AI-DLC lifecycle (5 phases, 33 stages, 14 agents, 11 workflow profiles) with faithful artifacts written to disk, deterministic approval gates enforced, and the ability to resume across sessions.
 
+## Current State
+
+**Shipped:** v1.0 (2026-12-25) — all 6 phases and 38 v1 requirements complete; 24 plans executed; 172/172 Node tests passing; upstream re-vendor procedure documented and checked.
+**Tech stack:** TypeScript/Node ≥ 22.13 extension (pi in-process / pig isolated Node subprocess), vendored upstream core 2.12.0, Node built-in test runner, Bun dev/CI golden reference only.
+**Known debt/caveats:** `/gsd:secure-phase` audits not run (SECURITY.md missing warnings); native-pi validation manual-only because local `pi` symlinks to `pig`; role dispatch unavailable in this environment (inline execution documented in STATE.md).
+
 ## Requirements
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ All 38 v1 requirements (CORE-01..04, ENGN-01..10, GATE-01..06, EXEC-01..05, BOOT-01..04, HARN-01..04, ADVN-01..03, QUAL-01..02) — v1.0
 
 ### Active
+
+(None — v1.0 shipped all defined requirements; define next milestone with /gsd:new-milestone)
 
 - [ ] User can install the extension as a `pi`/`pig` resource (Package/extension) and bootstrap a project with a harness-native command (`pi aidlc init` in pi, `pig aidlc init` in pig) that writes the AI-DLC runtime tree, configuration, and state layout into a repo.
 - [ ] User can invoke `/aidlc <request>` (or `$aidlc` where the harness requires it) to start an AI-DLC workflow, matching the upstream entry point.
@@ -54,12 +62,12 @@ Running `/aidlc <request>` in `pi` or `pig` drives the complete AI-DLC lifecycle
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Reuse upstream `core/` rather than clean-room reimplementation | Maximizes fidelity and reduces effort; upstream is MIT-licensed | — Pending |
-| TypeScript/Node extension targeting both `pi` and `pig` | Pi extensions are TS; pig supports Node via Pi-compatible runtime; upstream core is TS | — Pending |
-| Engine-driven orchestration with prompt conductor | Faithful reproduction of deterministic stages, gates, state machine, and audit trail | — Pending |
-| Harness-native bootstrap: `pi aidlc init` / `pig aidlc init` | Matches each harness's CLI convention | — Pending |
-| Invocation via `/aidlc <request>` (mirroring Codex) | Consistent with upstream harness entry point | — Pending |
-| Subagent stages adapted to pig/pi child sessions | Harnesses lack upstream's Task subagent tool; child sessions are the available equivalent | — Pending |
+| Reuse upstream `core/` rather than clean-room reimplementation | Maximizes fidelity and reduces effort; upstream is MIT-licensed | ✓ Good — v1.0 |
+| TypeScript/Node extension targeting both `pi` and `pig` | Pi extensions are TS; pig supports Node via Pi-compatible runtime; upstream core is TS | ✓ Good — v1.0 |
+| Engine-driven orchestration with prompt conductor | Faithful reproduction of deterministic stages, gates, state machine, and audit trail | ✓ Good — v1.0 |
+| Harness-native bootstrap: `pi aidlc init` / `pig aidlc init` | Matches each harness's CLI convention | ✓ Good — v1.0 |
+| Invocation via `/aidlc <request>` (mirroring Codex) | Consistent with upstream harness entry point | ✓ Good — v1.0 |
+| Subagent stages adapted to pig/pi child sessions | Harnesses lack upstream's Task subagent tool; child sessions are the available equivalent | ✓ Good — v1.0 |
 
 ## Evolution
 
@@ -79,4 +87,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-24 after initialization*
+*Last updated: 2026-12-25 after v1.0 milestone*
