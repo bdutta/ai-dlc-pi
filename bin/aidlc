@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+import { initProject } from "../extensions/adapters/bootstrap.ts";
+
+const args = process.argv.slice(2);
+const [cmd, ...rest] = args;
+function flag(name) { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : undefined; }
+if (!cmd || cmd === "--help" || cmd === "-h") {
+  console.log("Usage: aidlc <init|version|doctor|config> [--project-dir <dir>] [--harness pi|pig] [--dry-run]\nNote: contributed top-level `pi aidlc`/`pig aidlc` CLI paths are not assumed; use this standalone CLI or /aidlc init in-session.");
+  process.exit(0);
+}
+if (cmd === "version" || cmd === "--version") {
+  console.log("ai-dlc 0.1.0 (upstream AI-DLC 2.12.0)");
+  process.exit(0);
+}
+if (cmd === "init") {
+  const projectDir = flag("--project-dir") ?? process.cwd();
+  const harness = flag("--harness") ?? "pi";
+  const res = initProject({ projectDir, harness, dryRun: rest.includes("--dry-run"), force: rest.includes("--force") });
+  console.log(JSON.stringify(res, null, 2));
+  process.exit(res.ok ? 0 : 1);
+}
+if (cmd === "doctor") {
+  const { runDoctor, formatDoctorReport } = await import("../extensions/adapters/doctor.ts");
+  const res = runDoctor({ projectDir: flag("--project-dir") ?? process.cwd(), harness: flag("--harness") ?? "pi" });
+  console.log(formatDoctorReport(res));
+  process.exit(res.ok ? 0 : 1);
+}
+if (cmd === "config") {
+  const { getConfig, setConfig, listConfig } = await import("../extensions/adapters/config.ts");
+  const projectDir = flag("--project-dir") ?? process.cwd();
+  if (rest[0] === "set") { const r = setConfig({ projectDir, key: rest[1] ?? "", value: rest[2] }); console.log(JSON.stringify(r)); process.exit(r.ok ? 0 : 1); }
+  if (rest[0] === "list") { console.log(JSON.stringify(listConfig({ projectDir }), null, 2)); process.exit(0); }
+  console.log(JSON.stringify(getConfig({ projectDir, key: rest[0] }), null, 2));
+  process.exit(0);
+}
+console.error(`Unknown command: ${cmd}`);
+process.exit(1);
