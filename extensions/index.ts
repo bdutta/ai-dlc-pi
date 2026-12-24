@@ -18,6 +18,7 @@ import * as gatePatterns from "./adapters/gate-patterns.ts";
 import * as executionModes from "./adapters/execution-modes.ts";
 import * as dispatcher from "./adapters/dispatcher.ts";
 import * as reviewerDispatch from "./adapters/reviewer-dispatch.ts";
+import * as construction from "./adapters/construction.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -182,6 +183,20 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       buildReviewerDispatchRecord: reviewerDispatch.buildReviewerDispatchRecord,
       assertReviewerIsolation: reviewerDispatch.assertReviewerIsolation,
       createReviewerDispatcher: reviewerDispatch.createReviewerDispatcher,
+    },
+    construction: {
+      parseConstructionSettings: construction.parseConstructionSettings,
+      orderConstructionUnits: construction.orderConstructionUnits,
+      classifyWalkingSkeletonStance: construction.classifyWalkingSkeletonStance,
+      resolveWalkingSkeletonGate: construction.resolveWalkingSkeletonGate,
+      createUnitApproval: construction.createUnitApproval,
+      verifyUnitApproval: construction.verifyUnitApproval,
+      requireUnitPlanApproval: construction.requireUnitPlanApproval,
+      checkpointPolicyEnabledForState: construction.checkpointPolicyEnabledForState,
+      resolveCheckpoint: construction.resolveCheckpoint,
+      verifyCheckpointArtifacts: construction.verifyCheckpointArtifacts,
+      evaluateCheckpointOutcome: construction.evaluateCheckpointOutcome,
+      formatHaltAndAsk: construction.formatHaltAndAsk,
     },
   };
 }
