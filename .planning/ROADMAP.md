@@ -102,9 +102,14 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
+**Wave 1**
 - [ ] 04-01: Child-session dispatcher with brief synthesis, receipt recording, and depth budget
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 04-02: Reviewer isolation by construction and delegated rule delivery
 - [ ] 04-03: Construction Units, checkpoints, Plan Approval, and walking-skeleton handling
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 04-04: Swarm/parallel Unit execution with batch checkpoints and failure handling
 
 ### Phase 5: Bootstrap, CLI, Doctor & Packaging
