@@ -6,6 +6,9 @@ const manifest: HarnessManifest = {
   harnessDir: ".pi",
   invoke: "/aidlc",
   transport: "in-process",
+  hostShell: { env: ["PI_CODING_AGENT_DIR"] },
+  questionOptions: 5,
+  directiveMaxBytes: 28000,
 };
 
 export default manifest;

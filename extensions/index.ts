@@ -1,5 +1,6 @@
 import { detectHarness } from "./adapters/host.ts";
 import { runSmokeCommand, EXTENSION_NAME } from "./commands/smoke.ts";
+import * as conductor from "./adapters/conductor.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -39,5 +40,16 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
     // Phase 1: no durable state yet. Later phases re-derive workflow context from disk here.
   });
 
-  return { name: EXTENSION_NAME, harness: manifest.name, manifest };
+  return {
+    name: EXTENSION_NAME,
+    harness: manifest.name,
+    manifest,
+    conductor: {
+      runEngine: conductor.runEngine,
+      nextDirective: conductor.nextDirective,
+      reportDirective: conductor.reportDirective,
+      runConductorStep: conductor.runConductorStep,
+      parseDirectiveJson: conductor.parseDirectiveJson,
+    },
+  };
 }

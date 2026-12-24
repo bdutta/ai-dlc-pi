@@ -294,7 +294,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 1882,
+      "line": 1886,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -303,7 +303,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 2742,
+      "line": 2746,
       "col": 15,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -312,7 +312,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 2835,
+      "line": 2839,
       "col": 14,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -321,7 +321,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 2951,
+      "line": 2955,
       "col": 34,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -330,7 +330,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 3363,
+      "line": 3367,
       "col": 10,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -1718,6 +1718,10 @@
     {
       "file": "core/tools/aidlc.ts",
       "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-model-policy.ts",
+      "reason": "enumerated pi/pig harness-name registration"
     }
   ],
   "transformations": [

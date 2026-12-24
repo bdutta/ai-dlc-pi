@@ -47,7 +47,9 @@ export type ModelHarness =
   | "cursor"
   | "kiro"
   | "kiro-ide"
-  | "opencode";
+  | "opencode"
+  | "pi"
+  | "pig";
 export type ModelPolicyLayer =
   | "agent-exception"
   | "group-dial"
@@ -168,6 +170,18 @@ export const HARNESS_HONESTY = Object.freeze({
     message:
       "GitHub Copilot runs every agent on the model you choose in its model picker (/model in the Copilot CLI), so a model or effort set here is kept for other tools and changes nothing in GitHub Copilot.",
   }),
+  pi: Object.freeze({
+    model: true,
+    effort: true,
+    groupEffort: true,
+    message: "Pi can express model and effort policy on agent frontmatter.",
+  }),
+  pig: Object.freeze({
+    model: true,
+    effort: true,
+    groupEffort: true,
+    message: "PiG can express model and effort policy on agent frontmatter.",
+  }),
 });
 
 type HarnessHonesty = {
@@ -199,7 +213,7 @@ export function presetsChangeNothing(harness: ModelHarness): boolean {
 // this, so they never disagree on where a change lands.
 export function modelPolicyAgentsDir(harness: ModelHarness, harnessDir: string): string | null {
   if (harness === "opencode") return ".opencode/agents";
-  if (harness === "claude" || harness === "codex" || harness === "kiro" || harness === "kiro-ide") {
+  if (harness === "claude" || harness === "codex" || harness === "kiro" || harness === "kiro-ide" || harness === "pi" || harness === "pig") {
     return `${harnessDir}/agents`;
   }
   return null;
@@ -216,6 +230,8 @@ export const HARNESS_PRODUCT_NAMES: Readonly<Record<ModelHarness, string>> = Obj
   kiro: "Kiro CLI",
   "kiro-ide": "Kiro",
   opencode: "opencode",
+  pi: "Pi",
+  pig: "PiG",
 });
 
 // The one sentence setup and doctor show on those harnesses. A recorded policy

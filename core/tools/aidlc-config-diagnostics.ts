@@ -168,6 +168,10 @@ export function providerMenuCopy(
       return { bedrock: "record the manual Copilot BYOK provider setup" };
     case "cursor":
       return { bedrock: "record the manual Cursor provider setup" };
+    case "pi":
+      return { bedrock: "record the AWS region and profile and guide Pi provider setup" };
+    case "pig":
+      return { bedrock: "record the AWS region and profile and guide PiG provider setup" };
   }
 }
 export type ProviderPendingStatus = "pending" | "done";
