@@ -18,7 +18,7 @@ test("package manifest declares explicit members and node floor", () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
   assert.equal(pkg.engines.node, ">=22.13");
   assert.deepEqual(pkg.pi.extensions, ["./extensions/index.ts"]);
-  assert.deepEqual(pkg.pi.skills, []);
+  assert.equal(pkg.pi.skills.length, 5);
 });
 
 test("pig package validate accepts this package", (t) => {

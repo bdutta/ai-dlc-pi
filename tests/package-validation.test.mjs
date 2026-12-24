@@ -12,7 +12,7 @@ test("package inventory declares explicit non-wildcard members and bin", () => {
   assert.equal(inv.ok, true, inv.errors.join("; "));
   assert.equal(inv.explicitMembers, true);
   assert.deepEqual(inv.piMembers.extensions, ["./extensions/index.ts"]);
-  assert.deepEqual(inv.piMembers.skills, []);
+  assert.equal(inv.piMembers.skills.length, 5);
   assert.equal(inv.binEntries.aidlc, "./bin/aidlc");
   assert.equal(inv.missingMembers.length, 0);
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));

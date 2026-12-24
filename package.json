@@ -13,7 +13,13 @@
     "extensions": [
       "./extensions/index.ts"
     ],
-    "skills": []
+    "skills": [
+      "./core/skills/aidlc-issue-report/SKILL.md",
+      "./core/skills/aidlc-knowledge/SKILL.md",
+      "./core/skills/aidlc-outcomes-pack/SKILL.md",
+      "./core/skills/aidlc-replay/SKILL.md",
+      "./core/skills/aidlc-session-cost/SKILL.md"
+    ]
   },
   "bin": {
     "aidlc": "./bin/aidlc"
