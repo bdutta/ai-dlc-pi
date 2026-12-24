@@ -148,9 +148,14 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
+**Wave 1**
 - [ ] 06-01: Composer and auxiliary skills
 - [ ] 06-02: Plugin mechanism projection
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 06-03: Team/multi-repo support (claims, releases, worktrees)
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 06-04: Fidelity test suite, divergence log, and upstream re-vendor procedure
 
 ## Progress
