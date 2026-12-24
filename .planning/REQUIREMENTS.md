@@ -98,49 +98,49 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CORE-01 | TBD | Pending |
-| CORE-02 | TBD | Pending |
-| CORE-03 | TBD | Pending |
-| CORE-04 | TBD | Pending |
-| ENGN-01 | TBD | Pending |
-| ENGN-02 | TBD | Pending |
-| ENGN-03 | TBD | Pending |
-| ENGN-04 | TBD | Pending |
-| ENGN-05 | TBD | Pending |
-| ENGN-06 | TBD | Pending |
-| ENGN-07 | TBD | Pending |
-| ENGN-08 | TBD | Pending |
-| ENGN-09 | TBD | Pending |
-| ENGN-10 | TBD | Pending |
-| GATE-01 | TBD | Pending |
-| GATE-02 | TBD | Pending |
-| GATE-03 | TBD | Pending |
-| GATE-04 | TBD | Pending |
-| GATE-05 | TBD | Pending |
-| GATE-06 | TBD | Pending |
-| EXEC-01 | TBD | Pending |
-| EXEC-02 | TBD | Pending |
-| EXEC-03 | TBD | Pending |
-| EXEC-04 | TBD | Pending |
-| EXEC-05 | TBD | Pending |
-| BOOT-01 | TBD | Pending |
-| BOOT-02 | TBD | Pending |
-| BOOT-03 | TBD | Pending |
-| BOOT-04 | TBD | Pending |
-| HARN-01 | TBD | Pending |
-| HARN-02 | TBD | Pending |
-| HARN-03 | TBD | Pending |
-| HARN-04 | TBD | Pending |
-| ADVN-01 | TBD | Pending |
-| ADVN-02 | TBD | Pending |
-| ADVN-03 | TBD | Pending |
-| QUAL-01 | TBD | Pending |
-| QUAL-02 | TBD | Pending |
+| CORE-01 | Phase 1 | Pending |
+| CORE-02 | Phase 1 | Pending |
+| CORE-03 | Phase 1 | Pending |
+| CORE-04 | Phase 6 | Pending |
+| ENGN-01 | Phase 2 | Pending |
+| ENGN-02 | Phase 2 | Pending |
+| ENGN-03 | Phase 2 | Pending |
+| ENGN-04 | Phase 2 | Pending |
+| ENGN-05 | Phase 2 | Pending |
+| ENGN-06 | Phase 2 | Pending |
+| ENGN-07 | Phase 2 | Pending |
+| ENGN-08 | Phase 2 | Pending |
+| ENGN-09 | Phase 2 | Pending |
+| ENGN-10 | Phase 6 | Pending |
+| GATE-01 | Phase 3 | Pending |
+| GATE-02 | Phase 3 | Pending |
+| GATE-03 | Phase 3 | Pending |
+| GATE-04 | Phase 3 | Pending |
+| GATE-05 | Phase 3 | Pending |
+| GATE-06 | Phase 3 | Pending |
+| EXEC-01 | Phase 4 | Pending |
+| EXEC-02 | Phase 4 | Pending |
+| EXEC-03 | Phase 4 | Pending |
+| EXEC-04 | Phase 4 | Pending |
+| EXEC-05 | Phase 4 | Pending |
+| BOOT-01 | Phase 5 | Pending |
+| BOOT-02 | Phase 5 | Pending |
+| BOOT-03 | Phase 5 | Pending |
+| BOOT-04 | Phase 5 | Pending |
+| HARN-01 | Phase 1 | Pending |
+| HARN-02 | Phase 5 | Pending |
+| HARN-03 | Phase 5 | Pending |
+| HARN-04 | Phase 5 | Pending |
+| ADVN-01 | Phase 6 | Pending |
+| ADVN-02 | Phase 6 | Pending |
+| ADVN-03 | Phase 6 | Pending |
+| QUAL-01 | Phase 6 | Pending |
+| QUAL-02 | Phase 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 38 total
-- Mapped to phases: 0
-- Unmapped: 38 ⚠️
+- Mapped to phases: 38
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-12-24*
