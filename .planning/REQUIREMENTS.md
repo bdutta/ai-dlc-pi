@@ -16,15 +16,15 @@ Requirements for the complete port. Each maps to roadmap phases.
 
 ### Engine & State
 
-- [ ] **ENGN-01**: Deterministic orchestrator (`aidlc-orchestrate.ts` next/report/status) runs under Node and emits typed directives consumed by the conductor.
-- [ ] **ENGN-02**: The conductor loop forwards engine directives verbatim and invokes `report` after each step, without reinterpreting routing.
-- [ ] **ENGN-03**: All 5 phases / 33 stages / 11 workflow profiles (scopes) / 14 agents / 14 agent knowledge layers are available exactly as upstream (names, order, artifacts, conditional membership from compiled scope-grid).
-- [ ] **ENGN-04**: Stage artifacts (`produces[]`/`consumes[]`, artifact vocabulary) are written to the upstream `aidlc/` workspace layout and validated for required sections/coverage.
-- [ ] **ENGN-05**: Durable on-disk state (`aidlc-state.md`, `intents.json`, audit shards) is the sole source of truth; state re-derives from disk on `session_start` and survives session replacement/compaction.
-- [ ] **ENGN-06**: Resume works across sessions: bare `/aidlc` resumes, open-intent selection, parked workflows, and redo/jump/fresh routes.
-- [ ] **ENGN-07**: Audit trail records stage/gate/tool events with audit-first atomicity and mkdir-based locks with stale-lock handling.
-- [ ] **ENGN-08**: All 6 deterministic sensors run per-stage bindings and surface findings at gates; sensors can be toggled per intent.
-- [ ] **ENGN-09**: Rules/knowledge layers (org/team/project, phases, learnings/practices-discovery) are delivered into stage context and updated at affirmation gates.
+- [x] **ENGN-01**: Deterministic orchestrator (`aidlc-orchestrate.ts` next/report/status) runs under Node and emits typed directives consumed by the conductor.
+- [x] **ENGN-02**: The conductor loop forwards engine directives verbatim and invokes `report` after each step, without reinterpreting routing.
+- [x] **ENGN-03**: All 5 phases / 33 stages / 11 workflow profiles (scopes) / 14 agents / 14 agent knowledge layers are available exactly as upstream (names, order, artifacts, conditional membership from compiled scope-grid).
+- [x] **ENGN-04**: Stage artifacts (`produces[]`/`consumes[]`, artifact vocabulary) are written to the upstream `aidlc/` workspace layout and validated for required sections/coverage.
+- [x] **ENGN-05**: Durable on-disk state (`aidlc-state.md`, `intents.json`, audit shards) is the sole source of truth; state re-derives from disk on `session_start` and survives session replacement/compaction.
+- [x] **ENGN-06**: Resume works across sessions: bare `/aidlc` resumes, open-intent selection, parked workflows, and redo/jump/fresh routes.
+- [x] **ENGN-07**: Audit trail records stage/gate/tool events with audit-first atomicity and mkdir-based locks with stale-lock handling.
+- [x] **ENGN-08**: All 6 deterministic sensors run per-stage bindings and surface findings at gates; sensors can be toggled per intent.
+- [x] **ENGN-09**: Rules/knowledge layers (org/team/project, phases, learnings/practices-discovery) are delivered into stage context and updated at affirmation gates.
 - [ ] **ENGN-10**: The composer (`/aidlc compose`) analyzes requests and proposes scope/depth/test-strategy with human confirmation.
 
 ### Gates & Enforcement
@@ -102,15 +102,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CORE-02 | Phase 1 | Complete |
 | CORE-03 | Phase 1 | Complete |
 | CORE-04 | Phase 6 | Pending |
-| ENGN-01 | Phase 2 | Pending |
-| ENGN-02 | Phase 2 | Pending |
-| ENGN-03 | Phase 2 | Pending |
-| ENGN-04 | Phase 2 | Pending |
-| ENGN-05 | Phase 2 | Pending |
-| ENGN-06 | Phase 2 | Pending |
-| ENGN-07 | Phase 2 | Pending |
-| ENGN-08 | Phase 2 | Pending |
-| ENGN-09 | Phase 2 | Pending |
+| ENGN-01 | Phase 2 | Complete |
+| ENGN-02 | Phase 2 | Complete |
+| ENGN-03 | Phase 2 | Complete |
+| ENGN-04 | Phase 2 | Complete |
+| ENGN-05 | Phase 2 | Complete |
+| ENGN-06 | Phase 2 | Complete |
+| ENGN-07 | Phase 2 | Complete |
+| ENGN-08 | Phase 2 | Complete |
+| ENGN-09 | Phase 2 | Complete |
 | ENGN-10 | Phase 6 | Pending |
 | GATE-01 | Phase 3 | Pending |
 | GATE-02 | Phase 3 | Pending |

@@ -11,7 +11,7 @@ Build a faithful TypeScript/Node port of `awslabs/aidlc-workflows` 2.12.x for th
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
 - [x] **Phase 1: Core Vendoring & Node Runtime** - Vendor upstream core 2.12.x, build Bun→Node shim, prove equivalence, scaffold one dual-harness extension codebase (completed 2026-12-24)
-- [ ] **Phase 2: Engine, State & Manifests** - Deterministic orchestrator/conductor, all stages/scopes/agents, artifacts, audit, sensors, rules, cross-session resume
+- [x] **Phase 2: Engine, State & Manifests** - Deterministic orchestrator/conductor, all stages/scopes/agents, artifacts, audit, sensors, rules, cross-session resume (completed 2026-12-25)
 - [ ] **Phase 3: Gate Enforcement & Human Authority** - Blocking pre-tool guards, settled-run continuation, human-turn records, rules delivery, upstream gate patterns
 - [ ] **Phase 4: Execution Modes & Construction** - Inline/subagent/pipeline/mob via child sessions, reviewer isolation, Units/checkpoints/swarm
 - [ ] **Phase 5: Bootstrap, CLI, Doctor & Packaging** - `pi/pig aidlc init`, `/aidlc` flags, doctor/config/onboarding, install+validation on both harnesses, UI surfaces
@@ -50,21 +50,21 @@ Plans:
   3. A workflow writes required artifacts to the `aidlc/` workspace and survives a fresh session resume with identical routing.
   4. Audit shards record events audit-first, locks prevent concurrent corruption, and all 6 sensors + rules layers are delivered per stage.
   5. Compaction and session replacement re-derive state from disk without losing position or duplicating audit rows.
-**Plans**: 5 plans
+**Plans**: 5/5 plans complete
 
 Plans:
 **Wave 1**
-- [ ] 02-01: Wire orchestrator, directive contract, conductor loop, and harness manifests (pi/pig)
+- [x] 02-01: Wire orchestrator, directive contract, conductor loop, and harness manifests (pi/pig)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 02-02: Port stage graph/scope-grid compilation and validate all 33 stages, 11 scopes, 14 agents
-- [ ] 02-03: Artifact writing, validation, and workspace runtime tree layout
+- [x] 02-02: Port stage graph/scope-grid compilation and validate all 33 stages, 11 scopes, 14 agents
+- [x] 02-03: Artifact writing, validation, and workspace runtime tree layout
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 02-04: State machine, audit-first persistence, locks, and session lifecycle (resume/compaction)
+- [x] 02-04: State machine, audit-first persistence, locks, and session lifecycle (resume/compaction)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 02-05: Sensors, rules/knowledge delivery, and gate ritual plumbing
+- [x] 02-05: Sensors, rules/knowledge delivery, and gate ritual plumbing
 
 ### Phase 3: Gate Enforcement & Human Authority
 **Goal**: Approval gates and flow-altering guards are deterministically enforced at host seams, with human-turn approval authority minted from real prompt events.
@@ -146,7 +146,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Vendoring & Node Runtime | 3/3 | Complete    | 2026-12-24 |
-| 2. Engine, State & Manifests | 0/5 | Not started | - |
+| 2. Engine, State & Manifests | 5/5 | Complete    | 2026-12-25 |
 | 3. Gate Enforcement & Human Authority | 0/4 | Not started | - |
 | 4. Execution Modes & Construction | 0/4 | Not started | - |
 | 5. Bootstrap, CLI, Doctor & Packaging | 0/4 | Not started | - |
