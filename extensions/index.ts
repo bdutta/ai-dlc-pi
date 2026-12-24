@@ -1,6 +1,8 @@
 import { detectHarness } from "./adapters/host.ts";
 import { runSmokeCommand, EXTENSION_NAME } from "./commands/smoke.ts";
 import * as conductor from "./adapters/conductor.ts";
+import * as workspace from "./adapters/workspace.ts";
+import * as artifacts from "./adapters/artifacts.ts";
 
 interface PiLikeHost {
   registerCommand?: (name: string, options: {
@@ -50,6 +52,24 @@ export default function aidlcExtension(pi: PiLikeHost, ctx?: { harness?: string;
       reportDirective: conductor.reportDirective,
       runConductorStep: conductor.runConductorStep,
       parseDirectiveJson: conductor.parseDirectiveJson,
+    },
+    workspace: {
+      workspaceRoot: workspace.workspaceRoot,
+      workspacePaths: workspace.workspacePaths,
+      ensureWorkspaceTree: workspace.ensureWorkspaceTree,
+      readActiveSpace: workspace.readActiveSpace,
+      readActiveIntent: workspace.readActiveIntent,
+      resolveRecordRoot: workspace.resolveRecordRoot,
+    },
+    artifacts: {
+      artifactStageDir: artifacts.artifactStageDir,
+      writeArtifact: artifacts.writeArtifact,
+      readArtifact: artifacts.readArtifact,
+      listArtifacts: artifacts.listArtifacts,
+      validateRequiredSections: artifacts.validateRequiredSections,
+      validateArtifact: artifacts.validateArtifact,
+      requiredArtifactsForStage: artifacts.requiredArtifactsForStage,
+      stageArtifactPath: artifacts.stageArtifactPath,
     },
   };
 }
