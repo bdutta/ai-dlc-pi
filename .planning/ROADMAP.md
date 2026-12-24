@@ -10,7 +10,7 @@ Build a faithful TypeScript/Node port of `awslabs/aidlc-workflows` 2.12.x for th
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Core Vendoring & Node Runtime** - Vendor upstream core 2.12.x, build Bun→Node shim, prove equivalence, scaffold one dual-harness extension codebase
+- [x] **Phase 1: Core Vendoring & Node Runtime** - Vendor upstream core 2.12.x, build Bun→Node shim, prove equivalence, scaffold one dual-harness extension codebase (completed 2026-12-24)
 - [ ] **Phase 2: Engine, State & Manifests** - Deterministic orchestrator/conductor, all stages/scopes/agents, artifacts, audit, sensors, rules, cross-session resume
 - [ ] **Phase 3: Gate Enforcement & Human Authority** - Blocking pre-tool guards, settled-run continuation, human-turn records, rules delivery, upstream gate patterns
 - [ ] **Phase 4: Execution Modes & Construction** - Inline/subagent/pipeline/mob via child sessions, reviewer isolation, Units/checkpoints/swarm
@@ -28,17 +28,17 @@ Build a faithful TypeScript/Node port of `awslabs/aidlc-workflows` 2.12.x for th
   2. Engine and fingerprint-sensitive functions run under Node with no Bun installed, verified by golden/differential tests against a Bun reference.
   3. One extension package loads as a pi extension (in-process) and a pig extension (isolated Node subprocess) with a minimal smoke command.
   4. Bun-only API usage in the vendored tree is fully enumerated and catalogued in a compatibility patch manifest.
-**Plans**: 3 plans
+**Plans**: 3/3 plans complete
 
 Plans:
 **Wave 1**
-- [ ] 01-01: Vendor upstream core 2.12.x snapshot and catalogue all Bun API call sites
+- [x] 01-01: Vendor upstream core 2.12.x snapshot and catalogue all Bun API call sites
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 01-02: Implement Bun→Node compatibility shim and golden differential test harness
+- [x] 01-02: Implement Bun→Node compatibility shim and golden differential test harness
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 01-03: Scaffold dual-harness extension package with smoke command
+- [x] 01-03: Scaffold dual-harness extension package with smoke command
 
 ### Phase 2: Engine, State & Manifests
 **Goal**: The deterministic engine, conductor, full stage/scope/agent definitions, artifacts, audit, sensors, rules, and disk-only resume work end-to-end under Node.
@@ -138,7 +138,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Vendoring & Node Runtime | 0/3 | Not started | - |
+| 1. Core Vendoring & Node Runtime | 3/3 | Complete    | 2026-12-24 |
 | 2. Engine, State & Manifests | 0/5 | Not started | - |
 | 3. Gate Enforcement & Human Authority | 0/4 | Not started | - |
 | 4. Execution Modes & Construction | 0/4 | Not started | - |

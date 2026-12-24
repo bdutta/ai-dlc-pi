@@ -9,9 +9,9 @@ Requirements for the complete port. Each maps to roadmap phases.
 
 ### Core & Runtime
 
-- [ ] **CORE-01**: Upstream `awslabs/aidlc-workflows` `core/` 2.12.x is vendored as a pinned, read-only snapshot with MIT license/attribution preserved.
-- [ ] **CORE-02**: A minimal, enumerated Bun→Node compatibility shim replaces Bun-only APIs (spawn, file I/O, JSONC, TOML, semver, sleep, which, markdown, locks/FFI) so core runs on Node ≥ 22.13 without Bun installed.
-- [ ] **CORE-03**: Golden/differential tests prove Node output equivalence with the Bun reference for engine directives and fingerprint-sensitive functions (markdown rendering, lock behavior, usage records).
+- [x] **CORE-01**: Upstream `awslabs/aidlc-workflows` `core/` 2.12.x is vendored as a pinned, read-only snapshot with MIT license/attribution preserved.
+- [x] **CORE-02**: A minimal, enumerated Bun→Node compatibility shim replaces Bun-only APIs (spawn, file I/O, JSONC, TOML, semver, sleep, which, markdown, locks/FFI) so core runs on Node ≥ 22.13 without Bun installed.
+- [x] **CORE-03**: Golden/differential tests prove Node output equivalence with the Bun reference for engine directives and fingerprint-sensitive functions (markdown rendering, lock behavior, usage records).
 - [ ] **CORE-04**: Upstream release re-vendoring is supported via a documented patch-set and divergence log (no hand edits to core prose/semantics).
 
 ### Engine & State
@@ -53,7 +53,7 @@ Requirements for the complete port. Each maps to roadmap phases.
 
 ### Harness Integration & Packaging
 
-- [ ] **HARN-01**: One TypeScript/Node codebase runs as a pi extension (in-process) and a pig extension (isolated Node subprocess via Pi-compatible API), with adapters only for differing events/layout/CLI naming.
+- [x] **HARN-01**: One TypeScript/Node codebase runs as a pi extension (in-process) and a pig extension (isolated Node subprocess via Pi-compatible API), with adapters only for differing events/layout/CLI naming.
 - [ ] **HARN-02**: The package installs via both harness package flows with explicit member listings and passes validation (`pig install --validate-only`, pi equivalent); project-vs-global trust behavior is documented.
 - [ ] **HARN-03**: Interactive question rendering and structured asks work on both harnesses; limits (option counts, message sizes) are measured and enforced.
 - [ ] **HARN-04**: Progress/status surfaces (status line/widgets) show current stage and unit progress where supported.
@@ -98,9 +98,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CORE-01 | Phase 1 | Pending |
-| CORE-02 | Phase 1 | Pending |
-| CORE-03 | Phase 1 | Pending |
+| CORE-01 | Phase 1 | Complete |
+| CORE-02 | Phase 1 | Complete |
+| CORE-03 | Phase 1 | Complete |
 | CORE-04 | Phase 6 | Pending |
 | ENGN-01 | Phase 2 | Pending |
 | ENGN-02 | Phase 2 | Pending |
@@ -127,7 +127,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BOOT-02 | Phase 5 | Pending |
 | BOOT-03 | Phase 5 | Pending |
 | BOOT-04 | Phase 5 | Pending |
-| HARN-01 | Phase 1 | Pending |
+| HARN-01 | Phase 1 | Complete |
 | HARN-02 | Phase 5 | Pending |
 | HARN-03 | Phase 5 | Pending |
 | HARN-04 | Phase 5 | Pending |

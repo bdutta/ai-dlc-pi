@@ -1,9 +1,9 @@
 ---
 phase: "1"
 slug: "core-vendoring-node-runtime"
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: validated
+nyquist_compliant: true
+wave_0_complete: true
 created: "2026-12-24"
 ---
 
@@ -38,13 +38,13 @@ created: "2026-12-24"
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 01-01-01 | 01-01 | 1 | CORE-01 | T-01-01 | Snapshot pinned, license/attribution preserved, no semantic edits | static | `node --test tests/vendor.test.mjs` | ❌ W0 | ⬜ pending |
-| 01-01-02 | 01-01 | 1 | CORE-02 | T-01-02 | Every `Bun.*`/`bun:*`/shebang/`import.meta.main` site catalogued in compat manifest | static | `node --test tests/compat-static.test.mjs` | ❌ W0 | ⬜ pending |
-| 01-02-01 | 01-02 | 2 | CORE-02 | T-01-03 | Central Node shim implements enumerated Bun APIs without Bun present | unit | `node --test tests/compat/shim.test.mjs` | ❌ W0 | ⬜ pending |
-| 01-02-02 | 01-02 | 2 | CORE-03 | T-01-04 | Golden differential fixtures for markdown/locks/usage/directives match Bun reference | differential | `node --test tests/differential/golden.test.mjs` | ❌ W0 | ⬜ pending |
-| 01-02-03 | 01-02 | 2 | CORE-02 | T-01-05 | Ported engine/tools invoke under Node with no Bun and no `bun:` imports | integration | `node --test tests/node-runtime.test.mjs` | ❌ W0 | ⬜ pending |
-| 01-03-01 | 01-03 | 3 | HARN-01 | T-01-06 | Single extension factory registers command/tool/events via Pi canonical API | smoke | `node --test tests/extension.test.mjs` | ❌ W0 | ⬜ pending |
-| 01-03-02 | 01-03 | 3 | HARN-01 | T-01-07 | Package declares explicit pi/pig members and loads/validates on pig subprocess path | integration | `node --test tests/extension.test.mjs` (pig load subtest) | ❌ W0 | ⬜ pending |
+| 01-01-01 | 01-01 | 1 | CORE-01 | T-01-01 | Snapshot pinned, license/attribution preserved, no semantic edits | static | `node --test tests/vendor.test.mjs` | ✅ | ✅ green |
+| 01-01-02 | 01-01 | 1 | CORE-02 | T-01-02 | Every `Bun.*`/`bun:*`/shebang/`import.meta.main` site catalogued in compat manifest | static | `node --test tests/compat-static.test.mjs` | ✅ | ✅ green |
+| 01-02-01 | 01-02 | 2 | CORE-02 | T-01-03 | Central Node shim implements enumerated Bun APIs without Bun present | unit | `node --test tests/compat/shim.test.mjs` | ✅ | ✅ green |
+| 01-02-02 | 01-02 | 2 | CORE-03 | T-01-04 | Golden differential fixtures for markdown/locks/usage/directives match Bun reference | differential | `node --test tests/differential/golden.test.mjs` | ✅ | ✅ green |
+| 01-02-03 | 01-02 | 2 | CORE-02 | T-01-05 | Ported engine/tools invoke under Node with no Bun and no `bun:` imports | integration | `node --test tests/node-runtime.test.mjs` | ✅ | ✅ green |
+| 01-03-01 | 01-03 | 3 | HARN-01 | T-01-06 | Single extension factory registers command/tool/events via Pi canonical API | smoke | `node --test tests/extension.test.mjs` | ✅ | ✅ green |
+| 01-03-02 | 01-03 | 3 | HARN-01 | T-01-07 | Package declares explicit pi/pig members and loads/validates on pig subprocess path | integration | `node --test tests/extension.test.mjs` (pig load subtest) | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -52,13 +52,13 @@ created: "2026-12-24"
 
 ## Wave 0 Requirements
 
-- [ ] `tests/vendor.test.mjs` — snapshot pin/license/attribution assertions
-- [ ] `tests/compat-static.test.mjs` — scans vendored `core/` for unshimmed `Bun.*`/`bun:*` sites and validates manifest coverage
-- [ ] `tests/compat/shim.test.mjs` — unit tests for each shim API
-- [ ] `tests/differential/golden.test.mjs` + committed fixtures — Bun-vs-Node golden equivalence
-- [ ] `tests/node-runtime.test.mjs` — Node-without-Bun invocation checks
-- [ ] `tests/extension.test.mjs` — factory smoke + PiG load validation
-- [ ] `package.json` test script and `engines.node >= 22.13`
+- [x] `tests/vendor.test.mjs` — snapshot pin/license/attribution assertions
+- [x] `tests/compat-static.test.mjs` — scans vendored `core/` for unshimmed `Bun.*`/`bun:*` sites and validates manifest coverage
+- [x] `tests/compat/shim.test.mjs` — unit tests for each shim API
+- [x] `tests/differential/golden.test.mjs` + committed fixtures — Bun-vs-Node golden equivalence
+- [x] `tests/node-runtime.test.mjs` — Node-without-Bun invocation checks
+- [x] `tests/extension.test.mjs` — factory smoke + PiG load validation
+- [x] `package.json` test script and `engines.node >= 22.13`
 
 *If none: "Existing infrastructure covers all phase requirements."*
 
@@ -76,11 +76,11 @@ created: "2026-12-24"
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 30s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 30s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-12-24
