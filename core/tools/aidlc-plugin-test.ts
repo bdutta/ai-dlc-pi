@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // Offline compose-tier test for an authored AIDLC plugin.
 
 import { discoverInstalledPluginNames } from "./aidlc-config-diagnostics.ts";
@@ -973,6 +974,6 @@ export function main(argv: string[], usage = USAGE): number {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exitCode = main(process.argv.slice(2));
 }

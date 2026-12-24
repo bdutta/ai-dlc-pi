@@ -1,3 +1,6 @@
+import "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 // Who started a Claude Code turn, decided once Claude Code's own row for it is
 // on the transcript (#3541).
 //

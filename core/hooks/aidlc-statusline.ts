@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // Status line: Display aidlc workflow position in the terminal status area
 // Registered via statusLine setting in .claude/settings.local.json
 // Invoked via: {{INVOKE}} engine statusline
@@ -764,6 +765,6 @@ export async function run(input: string): Promise<number> {
   return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

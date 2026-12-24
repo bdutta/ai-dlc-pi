@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 import { lstatSync, readFileSync, realpathSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import { managedBlockMarkers } from "./aidlc-config-diagnostics.ts";

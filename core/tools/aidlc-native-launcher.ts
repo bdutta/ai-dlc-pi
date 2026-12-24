@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // bin\aidlc.exe of a native Windows install is a copy of the aidlc binary
 // (windowsExeCommandPath). Run from there, it starts the active release with
 // the arguments as it was given them, so no cmd.exe reads & | < > ^ or %NAME%

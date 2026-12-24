@@ -1,3 +1,6 @@
+import { dlopen, ptr } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 // aidlc-usage.ts - the single token-usage + cost extraction seam.
 //
 // One place owns: the model rate table (framework-default public list prices,
@@ -25,7 +28,7 @@
 // across concurrent sub-agent files, so `(sourceFile, uuid)` is the only unique
 // key) are documented in docs/reference/06-hooks-and-tools.md.
 
-import { dlopen, ptr } from "bun:ffi";
+
 import { DEFAULT_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { createHash } from "node:crypto";
 import {

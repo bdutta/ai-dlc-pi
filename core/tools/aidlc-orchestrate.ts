@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // The orchestration engine — the deterministic "what's next?" answerer that
 // stands BESIDE the prose orchestrator (skills/aidlc/SKILL.md), not inside it.
 // Nothing in SKILL.md calls this file yet; it is exercised only by its own
@@ -842,7 +843,7 @@ import {
 // The plan for a request the person described in their own words is proposed
 // by the agent (planProposalDirective), never inferred here from keywords; the
 // audit-emitting detect-scope verb remains a separate recording move. Importing
-// aidlc-utility.ts is safe (its main() runs only under import.meta.main, and
+// aidlc-utility.ts is safe (its main() runs only under isMainEntry(import.meta.url, process.argv[1]), and
 // utility loads this module only from status, with an awaited import once both
 // are loaded - no load-time cycle).
 import {
@@ -30308,7 +30309,7 @@ export function main(argv: string[]): void {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   // Kiro IDE's terminal in Command Prompt, or where Kiro's shell integration
   // did not load: the tool runs itself as a child behind a pointer line
   // (commandPromptReplyTee); in Command Prompt it also notes at exit a reply

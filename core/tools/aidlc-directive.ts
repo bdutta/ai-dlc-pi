@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // Directive schema — the frozen engine↔conductor interface. The engine
 // (aidlc-orchestrate.ts) answers "what's next?" with exactly one typed
 // `Directive`; the conductor reads its `kind` and does the one move it names.
@@ -4117,7 +4118,7 @@ function checkUnitClaimRows(
 // kinds, validates each, prints one line per kind ("<kind>: VALID" or the
 // errors), and exits 0 iff all 11 validate. Satisfies the acceptance check
 // "bun .../aidlc-directive.ts validates the 11 kinds".
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   // One well-formed example per kind. run-stage mirrors the engine design's example
   // directive verbatim (domain-design); the others follow the same catalogue table.
   const examples: Directive[] = [

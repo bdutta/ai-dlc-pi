@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // Offline builder for one authored AIDLC plugin and one target harness.
 
 import { existsSync } from "node:fs";
@@ -218,6 +219,6 @@ export function main(argv: string[], usage = USAGE): number {
   return validation.valid ? 0 : 1;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exitCode = main(process.argv.slice(2));
 }

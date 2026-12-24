@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import {
@@ -283,6 +284,6 @@ export function main(argv: string[]): void {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   main(process.argv.slice(2));
 }

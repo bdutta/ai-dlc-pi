@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PreToolUse hook: protect harness runtime records, and keep a helper agent's
 // lifecycle and routing commands with the main session.
 //
@@ -1217,7 +1218,7 @@ export async function run(input: string): Promise<number> {
   return 2;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   if (process.stdin.isTTY) process.exit(0);
   process.exit(await run(await Bun.stdin.text()));
 }

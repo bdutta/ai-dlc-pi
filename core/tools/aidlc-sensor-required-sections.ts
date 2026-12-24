@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
 import { artifactFilename, headingKey } from "./aidlc-artifact-vocabulary.ts";
@@ -320,4 +321,4 @@ function evaluate(outputPath: string, flags: Flags, named = basename(outputPath)
 	return result;
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

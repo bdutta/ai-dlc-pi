@@ -1,3 +1,7 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+
 // Deterministic Testing Posture contract for Code Generation.
 //
 // Practices remain human-authored prose, but code generation needs one stable
@@ -6993,4 +6997,4 @@ export function main(argv: string[]): void {
   }
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

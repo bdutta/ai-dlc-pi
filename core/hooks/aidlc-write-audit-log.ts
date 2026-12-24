@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PostToolUse hook: Emit ARTIFACT_CREATED / ARTIFACT_UPDATED when files under
 // the active intent record or active space codekb tree are written or edited.
 // Distinguishes CREATE vs UPDATE using the tool and, for Write,
@@ -236,6 +237,6 @@ try {
 return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

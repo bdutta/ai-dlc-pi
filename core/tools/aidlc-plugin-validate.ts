@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // Offline validator for an authored AIDLC plugin repository.
 //
 // This tool deliberately resolves everything from <plugin-root> plus assets
@@ -1825,6 +1826,6 @@ export function main(argv: string[], usage = USAGE): number {
   return result.valid ? 0 : 1;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exitCode = main(process.argv.slice(2));
 }

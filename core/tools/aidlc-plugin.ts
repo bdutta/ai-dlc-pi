@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 import { createHash } from "node:crypto";
 import {
   cpSync,
@@ -3873,6 +3874,6 @@ export async function main(argv: string[]): Promise<void> {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   await main(process.argv.slice(2));
 }

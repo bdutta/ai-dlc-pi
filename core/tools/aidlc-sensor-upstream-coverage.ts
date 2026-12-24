@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { asksForHelp, errorMessage, printUsageAndExit } from "./aidlc-lib.ts";
@@ -287,4 +288,4 @@ function evaluatePathSet(consumes: Consume[], deliverables: string[]): void {
 	});
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import {
@@ -1686,7 +1687,7 @@ export function main(argv: string[]): void {
   emit(result);
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   try {
     main(process.argv.slice(2));
   } catch (error) {

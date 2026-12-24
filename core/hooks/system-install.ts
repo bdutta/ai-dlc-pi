@@ -1,3 +1,6 @@
+import "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 // A system package install nobody asked for: the agent at Build and Test, or
 // the developer at Code Generation, finds a tool missing and installs it for
 // the whole machine (`sudo apt-get install -y python3-pytest`), outside the

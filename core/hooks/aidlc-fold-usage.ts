@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PreToolUse + PostToolUse hook (every tool): fold the transcript's new turns
 // into the durable usage ledger on EVERY llm call, not just at turn-end.
 //
@@ -162,7 +163,7 @@ export async function run(input: string): Promise<number> {
   return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   const input = process.stdin.isTTY ? "" : await Bun.stdin.text();
   process.exitCode = await run(input);
 }

@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // SessionEnd hook: Emit SESSION_ENDED when a Claude Code conversation ends.
 // The workflow lifecycle is independent of session lifecycle — ending a
 // session does NOT complete the workflow. This event is observability only.
@@ -128,6 +129,6 @@ try {
 return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

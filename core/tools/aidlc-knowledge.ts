@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-knowledge.ts — the DocumentKB tool: index a customer's documents into a
 // committed, searchable catalog.
 //
@@ -5429,6 +5430,6 @@ function error(msg: string): never {
   emitError(pd, "aidlc-knowledge", command, `${UNTRUSTED_PATH_NOTICE} ${msg}`);
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   main(process.argv.slice(2));
 }

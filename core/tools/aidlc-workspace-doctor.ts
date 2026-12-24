@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // aidlc-workspace-doctor.ts - workspace-manifest health rows for `/aidlc --doctor`.
 //
 // A multi-repo workspace holds the AI-DLC records under aidlc/ at the root with

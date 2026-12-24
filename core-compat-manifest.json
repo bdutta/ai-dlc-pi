@@ -6,8 +6,8 @@
   },
   "generated_by": "scripts/catalogue-bun-api.mjs",
   "summary": {
-    "file_count": 336,
-    "site_count": 217,
+    "file_count": 338,
+    "site_count": 142,
     "distinct_symbols": [
       "Bun.Glob",
       "Bun.JSONC",
@@ -24,14 +24,9 @@
       "Bun.stdin",
       "Bun.stringWidth",
       "Bun.version",
-      "Bun.which",
-      "bun-shebang",
-      "bun:ffi",
-      "import.meta.main"
+      "Bun.which"
     ],
     "symbol_counts": {
-      "bun-shebang": 12,
-      "bun:ffi": 3,
       "Bun.file": 1,
       "Bun.Glob": 1,
       "Bun.JSONC": 10,
@@ -47,8 +42,7 @@
       "Bun.TOML": 9,
       "Bun.version": 2,
       "Bun.which": 2,
-      "Bun.YAML": 1,
-      "import.meta.main": 60
+      "Bun.YAML": 1
     }
   },
   "shim_map": {
@@ -75,7 +69,7 @@
   "sites": [
     {
       "file": "core/hooks/aidlc-continue-workflow.ts",
-      "line": 1509,
+      "line": 1510,
       "col": 16,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -84,16 +78,7 @@
     },
     {
       "file": "core/hooks/aidlc-continue-workflow.ts",
-      "line": 2351,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-continue-workflow.ts",
-      "line": 2352,
+      "line": 2353,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -102,43 +87,16 @@
     },
     {
       "file": "core/hooks/aidlc-deliver-stage-rules.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/hooks/aidlc-deliver-stage-rules.ts",
-      "line": 644,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) process.exit(await run(await Bun.stdin.text()));"
-    },
-    {
-      "file": "core/hooks/aidlc-deliver-stage-rules.ts",
-      "line": 644,
-      "col": 52,
+      "line": 645,
+      "col": 81,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
       "shim": "compat/bun-shim.ts#stdin (process.stdin text reader)",
-      "context": "if (import.meta.main) process.exit(await run(await Bun.stdin.text()));"
+      "context": "if (isMainEntry(import.meta.url, process.argv[1])) process.exit(await run(await Bun.stdin.text()));"
     },
     {
       "file": "core/hooks/aidlc-fold-usage.ts",
-      "line": 165,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-fold-usage.ts",
-      "line": 166,
+      "line": 167,
       "col": 50,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -147,16 +105,7 @@
     },
     {
       "file": "core/hooks/aidlc-log-subagent.ts",
-      "line": 234,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-log-subagent.ts",
-      "line": 235,
+      "line": 236,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -165,16 +114,7 @@
     },
     {
       "file": "core/hooks/aidlc-plan-approval-guard.ts",
-      "line": 3643,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-plan-approval-guard.ts",
-      "line": 3644,
+      "line": 3648,
       "col": 50,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -183,16 +123,7 @@
     },
     {
       "file": "core/hooks/aidlc-rebuild-stage-graph.ts",
-      "line": 438,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-rebuild-stage-graph.ts",
-      "line": 439,
+      "line": 440,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -201,16 +132,7 @@
     },
     {
       "file": "core/hooks/aidlc-record-human-turn.ts",
-      "line": 1186,
-      "col": 30,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "// There is intentionally no import.meta.main fallback. The dispatcher is the"
-    },
-    {
-      "file": "core/hooks/aidlc-record-human-turn.ts",
-      "line": 1193,
+      "line": 1194,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -219,16 +141,7 @@
     },
     {
       "file": "core/hooks/aidlc-review-freeze.ts",
-      "line": 445,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-review-freeze.ts",
-      "line": 446,
+      "line": 447,
       "col": 50,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -237,7 +150,7 @@
     },
     {
       "file": "core/hooks/aidlc-reviewer-scope.ts",
-      "line": 1219,
+      "line": 1220,
       "col": 42,
       "kind": "bun-global",
       "symbol": "Bun.file",
@@ -246,16 +159,7 @@
     },
     {
       "file": "core/hooks/aidlc-reviewer-scope.ts",
-      "line": 1300,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-reviewer-scope.ts",
-      "line": 1303,
+      "line": 1304,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -264,16 +168,7 @@
     },
     {
       "file": "core/hooks/aidlc-run-sensors.ts",
-      "line": 313,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-run-sensors.ts",
-      "line": 314,
+      "line": 315,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -282,16 +177,7 @@
     },
     {
       "file": "core/hooks/aidlc-session-end.ts",
-      "line": 131,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-session-end.ts",
-      "line": 132,
+      "line": 133,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -300,16 +186,7 @@
     },
     {
       "file": "core/hooks/aidlc-session-start.ts",
-      "line": 1039,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-session-start.ts",
-      "line": 1040,
+      "line": 1041,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -318,16 +195,7 @@
     },
     {
       "file": "core/hooks/aidlc-state-transition-guard.ts",
-      "line": 1220,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-state-transition-guard.ts",
-      "line": 1222,
+      "line": 1223,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -336,16 +204,7 @@
     },
     {
       "file": "core/hooks/aidlc-statusline.ts",
-      "line": 767,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-statusline.ts",
-      "line": 768,
+      "line": 769,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -354,16 +213,7 @@
     },
     {
       "file": "core/hooks/aidlc-sync-workflow-state.ts",
-      "line": 194,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-sync-workflow-state.ts",
-      "line": 195,
+      "line": 196,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -372,16 +222,7 @@
     },
     {
       "file": "core/hooks/aidlc-validate-state.ts",
-      "line": 95,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-validate-state.ts",
-      "line": 96,
+      "line": 97,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -390,16 +231,7 @@
     },
     {
       "file": "core/hooks/aidlc-write-audit-log.ts",
-      "line": 239,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/hooks/aidlc-write-audit-log.ts",
-      "line": 240,
+      "line": 241,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -426,7 +258,7 @@
     },
     {
       "file": "core/skills/aidlc-issue-report/scripts/collect.ts",
-      "line": 245,
+      "line": 246,
       "col": 47,
       "kind": "bun-global",
       "symbol": "Bun.which",
@@ -435,7 +267,7 @@
     },
     {
       "file": "core/skills/aidlc-issue-report/scripts/collect.ts",
-      "line": 245,
+      "line": 246,
       "col": 108,
       "kind": "bun-global",
       "symbol": "Bun.which",
@@ -444,7 +276,7 @@
     },
     {
       "file": "core/skills/aidlc-issue-report/scripts/lib-project.ts",
-      "line": 226,
+      "line": 227,
       "col": 39,
       "kind": "bun-global",
       "symbol": "Bun.version",
@@ -452,35 +284,8 @@
       "context": "bun: typeof Bun !== \"undefined\" ? Bun.version : null,"
     },
     {
-      "file": "core/tools/aidlc-attest.ts",
-      "line": 1878,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-audit.ts",
-      "line": 2940,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-bolt.ts",
-      "line": 1715,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-command.ts",
-      "line": 897,
+      "line": 898,
       "col": 9,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -488,26 +293,8 @@
       "context": "Bun.sleepSync(10);"
     },
     {
-      "file": "core/tools/aidlc-completions.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-completions.ts",
-      "line": 304,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 1881,
+      "line": 1882,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -516,7 +303,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 2741,
+      "line": 2742,
       "col": 15,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -525,7 +312,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 2834,
+      "line": 2835,
       "col": 14,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -534,7 +321,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 2950,
+      "line": 2951,
       "col": 34,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -543,7 +330,7 @@
     },
     {
       "file": "core/tools/aidlc-config-diagnostics.ts",
-      "line": 3362,
+      "line": 3363,
       "col": 10,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -551,17 +338,8 @@
       "context": "return Bun.JSONC.parse(readFileSync(path, \"utf-8\").replace(/^\\uFEFF/, \"\"));"
     },
     {
-      "file": "core/tools/aidlc-directive.ts",
-      "line": 4120,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-distribution.ts",
-      "line": 1310,
+      "line": 1311,
       "col": 12,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -570,7 +348,7 @@
     },
     {
       "file": "core/tools/aidlc-distribution.ts",
-      "line": 1461,
+      "line": 1462,
       "col": 12,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -579,7 +357,7 @@
     },
     {
       "file": "core/tools/aidlc-distribution.ts",
-      "line": 1469,
+      "line": 1470,
       "col": 44,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -588,7 +366,7 @@
     },
     {
       "file": "core/tools/aidlc-distribution.ts",
-      "line": 1833,
+      "line": 1834,
       "col": 20,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -596,26 +374,8 @@
       "context": "shippedValue = Bun.JSONC.parse(withoutBom(shippedText));"
     },
     {
-      "file": "core/tools/aidlc-doctor.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-doctor.ts",
-      "line": 872,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-gitignore.ts",
-      "line": 26,
+      "line": 27,
       "col": 18,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -624,7 +384,7 @@
     },
     {
       "file": "core/tools/aidlc-gitignore.ts",
-      "line": 64,
+      "line": 65,
       "col": 16,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -632,26 +392,8 @@
       "context": "const root = Bun.spawnSync({"
     },
     {
-      "file": "core/tools/aidlc-graph.ts",
-      "line": 4784,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) void main(process.argv.slice(2));"
-    },
-    {
       "file": "core/tools/aidlc-init.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-init.ts",
-      "line": 5908,
+      "line": 5911,
       "col": 26,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -660,7 +402,7 @@
     },
     {
       "file": "core/tools/aidlc-init.ts",
-      "line": 6235,
+      "line": 6238,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -669,7 +411,7 @@
     },
     {
       "file": "core/tools/aidlc-init.ts",
-      "line": 6307,
+      "line": 6310,
       "col": 24,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -678,7 +420,7 @@
     },
     {
       "file": "core/tools/aidlc-init.ts",
-      "line": 6308,
+      "line": 6311,
       "col": 25,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -687,7 +429,7 @@
     },
     {
       "file": "core/tools/aidlc-init.ts",
-      "line": 6569,
+      "line": 6572,
       "col": 24,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -696,7 +438,7 @@
     },
     {
       "file": "core/tools/aidlc-init.ts",
-      "line": 8591,
+      "line": 8606,
       "col": 10,
       "kind": "bun-global",
       "symbol": "Bun.stringWidth",
@@ -704,26 +446,8 @@
       "context": "return Bun.stringWidth(text);"
     },
     {
-      "file": "core/tools/aidlc-init.ts",
-      "line": 15557,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-jump.ts",
-      "line": 281,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-kiro-chat-record.ts",
-      "line": 175,
+      "line": 176,
       "col": 65,
       "kind": "bun-global",
       "symbol": "Bun.YAML",
@@ -732,7 +456,7 @@
     },
     {
       "file": "core/tools/aidlc-kiro-ide-terminal.ts",
-      "line": 409,
+      "line": 410,
       "col": 28,
       "kind": "bun-global",
       "symbol": "Bun.spawn",
@@ -741,7 +465,7 @@
     },
     {
       "file": "core/tools/aidlc-kiro-ide-terminal.ts",
-      "line": 467,
+      "line": 468,
       "col": 32,
       "kind": "bun-global",
       "symbol": "Bun.spawn",
@@ -750,7 +474,7 @@
     },
     {
       "file": "core/tools/aidlc-kiro-ide-terminal.ts",
-      "line": 471,
+      "line": 472,
       "col": 13,
       "kind": "bun-global",
       "symbol": "Bun.spawn",
@@ -759,7 +483,7 @@
     },
     {
       "file": "core/tools/aidlc-knowledge.ts",
-      "line": 690,
+      "line": 691,
       "col": 17,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -767,26 +491,8 @@
       "context": "decoded = Bun.markdown.render(ref, { paragraph: (children) => children, text: (chars) => chars });"
     },
     {
-      "file": "core/tools/aidlc-knowledge.ts",
-      "line": 5432,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-learnings.ts",
-      "line": 1419,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
       "file": "core/tools/aidlc-lib.ts",
-      "line": 3701,
+      "line": 3705,
       "col": 15,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -795,7 +501,7 @@
     },
     {
       "file": "core/tools/aidlc-lib.ts",
-      "line": 16224,
+      "line": 16232,
       "col": 41,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -804,7 +510,7 @@
     },
     {
       "file": "core/tools/aidlc-lib.ts",
-      "line": 16243,
+      "line": 16251,
       "col": 5,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -813,7 +519,7 @@
     },
     {
       "file": "core/tools/aidlc-lib.ts",
-      "line": 16619,
+      "line": 16627,
       "col": 14,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -822,7 +528,7 @@
     },
     {
       "file": "core/tools/aidlc-lib.ts",
-      "line": 16625,
+      "line": 16633,
       "col": 16,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -831,16 +537,7 @@
     },
     {
       "file": "core/tools/aidlc-lifecycle.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-lifecycle.ts",
-      "line": 452,
+      "line": 455,
       "col": 7,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -849,7 +546,7 @@
     },
     {
       "file": "core/tools/aidlc-lifecycle.ts",
-      "line": 1448,
+      "line": 1453,
       "col": 25,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -857,26 +554,8 @@
       "context": "const probe = Bun.spawnSync([command, \"version\"], {"
     },
     {
-      "file": "core/tools/aidlc-lifecycle.ts",
-      "line": 3645,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-locks.ts",
-      "line": 16,
-      "col": 42,
-      "kind": "bun-import",
-      "symbol": "bun:ffi",
-      "shim": "compat/bun-shim.ts (portable fs lock/record replacements)",
-      "context": "import { dlopen, FFIType, type Pointer } from \"bun:ffi\";"
-    },
-    {
-      "file": "core/tools/aidlc-locks.ts",
-      "line": 884,
+      "line": 880,
       "col": 31,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1001,35 +680,8 @@
       "context": "Bun.sleepSync(5 * attempt);"
     },
     {
-      "file": "core/tools/aidlc-log.ts",
-      "line": 6460,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-machine-config.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-machine-config.ts",
-      "line": 342,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 2,
+      "line": 3,
       "col": 4,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1038,7 +690,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 135,
+      "line": 136,
       "col": 30,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1047,7 +699,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 152,
+      "line": 153,
       "col": 4,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1056,7 +708,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 157,
+      "line": 158,
       "col": 29,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1065,7 +717,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 168,
+      "line": 169,
       "col": 22,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1074,7 +726,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 411,
+      "line": 412,
       "col": 44,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1083,7 +735,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 419,
+      "line": 420,
       "col": 20,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1092,7 +744,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 425,
+      "line": 426,
       "col": 34,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1101,7 +753,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 489,
+      "line": 490,
       "col": 43,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1110,7 +762,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 531,
+      "line": 532,
       "col": 39,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1119,7 +771,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 538,
+      "line": 539,
       "col": 14,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1128,7 +780,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 538,
+      "line": 539,
       "col": 60,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1137,7 +789,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 539,
+      "line": 540,
       "col": 49,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1146,7 +798,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 539,
+      "line": 540,
       "col": 98,
       "kind": "bun-global",
       "symbol": "Bun.version",
@@ -1155,7 +807,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 542,
+      "line": 543,
       "col": 6,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1164,7 +816,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 582,
+      "line": 583,
       "col": 22,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1173,7 +825,7 @@
     },
     {
       "file": "core/tools/aidlc-markdown.ts",
-      "line": 674,
+      "line": 675,
       "col": 21,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1182,7 +834,7 @@
     },
     {
       "file": "core/tools/aidlc-metrics.ts",
-      "line": 327,
+      "line": 328,
       "col": 53,
       "kind": "bun-global",
       "symbol": "Bun.spawn",
@@ -1191,7 +843,7 @@
     },
     {
       "file": "core/tools/aidlc-metrics.ts",
-      "line": 378,
+      "line": 379,
       "col": 48,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -1200,7 +852,7 @@
     },
     {
       "file": "core/tools/aidlc-metrics.ts",
-      "line": 425,
+      "line": 426,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.spawn",
@@ -1208,17 +860,8 @@
       "context": "const child = Bun.spawn(metricWorkerCommand(), {"
     },
     {
-      "file": "core/tools/aidlc-metrics.ts",
-      "line": 467,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main && process.argv[2] === METRIC_WORKER_ARG) {"
-    },
-    {
       "file": "core/tools/aidlc-native-launcher.ts",
-      "line": 57,
+      "line": 58,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.spawn",
@@ -1226,17 +869,8 @@
       "context": "const child = Bun.spawn([target as string, ...process.argv.slice(2)], {"
     },
     {
-      "file": "core/tools/aidlc-ooxml.ts",
-      "line": 366,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) process.exitCode = readOfficeMain(process.argv.slice(2));"
-    },
-    {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 60,
+      "line": 61,
       "col": 38,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1245,16 +879,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 845,
-      "col": 57,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "// aidlc-utility.ts is safe (its main() runs only under import.meta.main, and"
-    },
-    {
-      "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 3943,
+      "line": 3944,
       "col": 16,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1263,7 +888,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 7098,
+      "line": 7099,
       "col": 17,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1272,7 +897,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 7114,
+      "line": 7115,
       "col": 16,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1281,7 +906,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 7687,
+      "line": 7688,
       "col": 18,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1290,7 +915,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 20763,
+      "line": 20764,
       "col": 17,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1299,7 +924,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 25525,
+      "line": 25526,
       "col": 41,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1308,7 +933,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 25879,
+      "line": 25880,
       "col": 18,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1317,7 +942,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 29307,
+      "line": 29308,
       "col": 17,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1326,7 +951,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 29314,
+      "line": 29315,
       "col": 20,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1335,7 +960,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 29667,
+      "line": 29668,
       "col": 9,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1344,7 +969,7 @@
     },
     {
       "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 29933,
+      "line": 29934,
       "col": 5,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1352,89 +977,8 @@
       "context": "Bun.sleepSync(Math.min(2000, Math.max(50, deadline - Date.now())));"
     },
     {
-      "file": "core/tools/aidlc-orchestrate.ts",
-      "line": 30311,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-pdf.ts",
-      "line": 763,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) process.exitCode = readPdfMain(process.argv.slice(2));"
-    },
-    {
-      "file": "core/tools/aidlc-plugin-build.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-plugin-build.ts",
-      "line": 221,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-plugin-create.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-plugin-create.ts",
-      "line": 425,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-plugin-test.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-plugin-test.ts",
-      "line": 976,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-plugin-validate.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-plugin-validate.ts",
-      "line": 324,
+      "line": 325,
       "col": 46,
       "kind": "bun-global",
       "symbol": "Bun.semver",
@@ -1442,26 +986,8 @@
       "context": "// npm's range grammar, checked here because Bun.semver.satisfies, which plugin"
     },
     {
-      "file": "core/tools/aidlc-plugin-validate.ts",
-      "line": 1828,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-plugin.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc-plugin.ts",
-      "line": 704,
+      "line": 705,
       "col": 14,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -1470,7 +996,7 @@
     },
     {
       "file": "core/tools/aidlc-plugin.ts",
-      "line": 1070,
+      "line": 1071,
       "col": 29,
       "kind": "bun-global",
       "symbol": "Bun.semver",
@@ -1479,7 +1005,7 @@
     },
     {
       "file": "core/tools/aidlc-plugin.ts",
-      "line": 3286,
+      "line": 3287,
       "col": 40,
       "kind": "bun-global",
       "symbol": "Bun.semver",
@@ -1488,7 +1014,7 @@
     },
     {
       "file": "core/tools/aidlc-plugin.ts",
-      "line": 3327,
+      "line": 3328,
       "col": 37,
       "kind": "bun-global",
       "symbol": "Bun.semver",
@@ -1497,7 +1023,7 @@
     },
     {
       "file": "core/tools/aidlc-plugin.ts",
-      "line": 3725,
+      "line": 3726,
       "col": 17,
       "kind": "bun-global",
       "symbol": "Bun.sleep",
@@ -1505,26 +1031,8 @@
       "context": "await Bun.sleep(50);"
     },
     {
-      "file": "core/tools/aidlc-plugin.ts",
-      "line": 3876,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-record-core.ts",
-      "line": 16,
-      "col": 42,
-      "kind": "bun-import",
-      "symbol": "bun:ffi",
-      "shim": "compat/bun-shim.ts (portable fs lock/record replacements)",
-      "context": "import { dlopen, FFIType, type Pointer } from \"bun:ffi\";"
-    },
-    {
       "file": "core/tools/aidlc-release.ts",
-      "line": 310,
+      "line": 317,
       "col": 24,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1533,7 +1041,7 @@
     },
     {
       "file": "core/tools/aidlc-release.ts",
-      "line": 328,
+      "line": 335,
       "col": 18,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1541,17 +1049,8 @@
       "context": "const result = Bun.spawnSync(["
     },
     {
-      "file": "core/tools/aidlc-review-brief.ts",
-      "line": 3147,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-rules-held.ts",
-      "line": 196,
+      "line": 197,
       "col": 12,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -1559,17 +1058,8 @@
       "context": "return Bun.JSONC.parse(readFileSync(path, \"utf-8\").replace(/^\\uFEFF/, \"\")) as T;"
     },
     {
-      "file": "core/tools/aidlc-runner-gen.ts",
-      "line": 957,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-runtime-paths.ts",
-      "line": 46,
+      "line": 47,
       "col": 5,
       "kind": "bun-global",
       "symbol": "Bun.spawn",
@@ -1578,7 +1068,7 @@
     },
     {
       "file": "core/tools/aidlc-runtime-paths.ts",
-      "line": 46,
+      "line": 47,
       "col": 16,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1587,7 +1077,7 @@
     },
     {
       "file": "core/tools/aidlc-runtime-paths.ts",
-      "line": 140,
+      "line": 141,
       "col": 31,
       "kind": "bun-global",
       "symbol": "Bun.main",
@@ -1595,17 +1085,8 @@
       "context": "return !isCompiledModuleUrl(Bun.main) && !process.execArgv.includes(\"--no-env-file\");"
     },
     {
-      "file": "core/tools/aidlc-runtime.ts",
-      "line": 1488,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
       "file": "core/tools/aidlc-sensor-claim-sources.ts",
-      "line": 666,
+      "line": 667,
       "col": 5,
       "kind": "bun-global",
       "symbol": "Bun.markdown",
@@ -1613,26 +1094,8 @@
       "context": "// Bun.markdown accepts some destinations CommonMark rejects; a conforming"
     },
     {
-      "file": "core/tools/aidlc-sensor-claim-sources.ts",
-      "line": 1219,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
-      "file": "core/tools/aidlc-sensor-linter.ts",
-      "line": 450,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
       "file": "core/tools/aidlc-sensor-record.ts",
-      "line": 71,
+      "line": 72,
       "col": 13,
       "kind": "bun-global",
       "symbol": "Bun.Glob",
@@ -1640,53 +1103,8 @@
       "context": "return new Bun.Glob(pattern).match(normalizePathForComparison(path));"
     },
     {
-      "file": "core/tools/aidlc-sensor-required-sections.ts",
-      "line": 323,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
-      "file": "core/tools/aidlc-sensor-traceability.ts",
-      "line": 1689,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-sensor-type-check.ts",
-      "line": 352,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
-      "file": "core/tools/aidlc-sensor-upstream-coverage.ts",
-      "line": 290,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
-      "file": "core/tools/aidlc-sensor.ts",
-      "line": 1268,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
       "file": "core/tools/aidlc-source-file-record.ts",
-      "line": 227,
+      "line": 228,
       "col": 5,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1694,17 +1112,8 @@
       "context": "Bun.sleepSync(25);"
     },
     {
-      "file": "core/tools/aidlc-state.ts",
-      "line": 1387,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-statusline-choice.ts",
-      "line": 583,
+      "line": 584,
       "col": 29,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -1712,26 +1121,8 @@
       "context": "const parsed: unknown = Bun.TOML.parse(withoutBom(text));"
     },
     {
-      "file": "core/tools/aidlc-swarm.ts",
-      "line": 4106,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
-      "file": "core/tools/aidlc-testing-posture.ts",
-      "line": 6996,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
       "file": "core/tools/aidlc-transaction.ts",
-      "line": 384,
+      "line": 385,
       "col": 7,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1740,7 +1131,7 @@
     },
     {
       "file": "core/tools/aidlc-transaction.ts",
-      "line": 885,
+      "line": 894,
       "col": 7,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1748,26 +1139,8 @@
       "context": "Bun.sleepSync(STAGING_REMOVE_RETRY_MS);"
     },
     {
-      "file": "core/tools/aidlc-unit.ts",
-      "line": 20620,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-usage.ts",
-      "line": 28,
-      "col": 24,
-      "kind": "bun-import",
-      "symbol": "bun:ffi",
-      "shim": "compat/bun-shim.ts (portable fs lock/record replacements)",
-      "context": "import { dlopen, ptr } from \"bun:ffi\";"
-    },
-    {
       "file": "core/tools/aidlc-utility.ts",
-      "line": 1315,
+      "line": 1319,
       "col": 18,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1776,7 +1149,7 @@
     },
     {
       "file": "core/tools/aidlc-utility.ts",
-      "line": 4489,
+      "line": 4493,
       "col": 14,
       "kind": "bun-global",
       "symbol": "Bun.TOML",
@@ -1785,7 +1158,7 @@
     },
     {
       "file": "core/tools/aidlc-utility.ts",
-      "line": 4801,
+      "line": 4805,
       "col": 15,
       "kind": "bun-global",
       "symbol": "Bun.JSONC",
@@ -1794,7 +1167,7 @@
     },
     {
       "file": "core/tools/aidlc-utility.ts",
-      "line": 6912,
+      "line": 6916,
       "col": 18,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1803,7 +1176,7 @@
     },
     {
       "file": "core/tools/aidlc-utility.ts",
-      "line": 8574,
+      "line": 8578,
       "col": 5,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1812,7 +1185,7 @@
     },
     {
       "file": "core/tools/aidlc-utility.ts",
-      "line": 10752,
+      "line": 10756,
       "col": 13,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1821,7 +1194,7 @@
     },
     {
       "file": "core/tools/aidlc-utility.ts",
-      "line": 13384,
+      "line": 13388,
       "col": 9,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1829,26 +1202,8 @@
       "context": "Bun.sleepSync(5);"
     },
     {
-      "file": "core/tools/aidlc-utility.ts",
-      "line": 16747,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
-      "file": "core/tools/aidlc-validate.ts",
-      "line": 286,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc-windows-uninstall.ts",
-      "line": 105,
+      "line": 106,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1857,7 +1212,7 @@
     },
     {
       "file": "core/tools/aidlc-windows-uninstall.ts",
-      "line": 1073,
+      "line": 1074,
       "col": 22,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1866,7 +1221,7 @@
     },
     {
       "file": "core/tools/aidlc-workspace-doctor.ts",
-      "line": 79,
+      "line": 80,
       "col": 5,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1875,7 +1230,7 @@
     },
     {
       "file": "core/tools/aidlc-workspace-doctor.ts",
-      "line": 222,
+      "line": 223,
       "col": 18,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1884,7 +1239,7 @@
     },
     {
       "file": "core/tools/aidlc-workspace-sync.ts",
-      "line": 1053,
+      "line": 1054,
       "col": 7,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1892,17 +1247,8 @@
       "context": "Bun.sleepSync(50);"
     },
     {
-      "file": "core/tools/aidlc-workspace-sync.ts",
-      "line": 1758,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) main(process.argv.slice(2));"
-    },
-    {
       "file": "core/tools/aidlc-worktree.ts",
-      "line": 2383,
+      "line": 2384,
       "col": 5,
       "kind": "bun-global",
       "symbol": "Bun.sleepSync",
@@ -1911,7 +1257,7 @@
     },
     {
       "file": "core/tools/aidlc-worktree.ts",
-      "line": 4112,
+      "line": 4113,
       "col": 22,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1920,7 +1266,7 @@
     },
     {
       "file": "core/tools/aidlc-worktree.ts",
-      "line": 4139,
+      "line": 4140,
       "col": 23,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1929,7 +1275,7 @@
     },
     {
       "file": "core/tools/aidlc-worktree.ts",
-      "line": 4164,
+      "line": 4165,
       "col": 23,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1938,7 +1284,7 @@
     },
     {
       "file": "core/tools/aidlc-worktree.ts",
-      "line": 4652,
+      "line": 4653,
       "col": 22,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1947,7 +1293,7 @@
     },
     {
       "file": "core/tools/aidlc-worktree.ts",
-      "line": 4689,
+      "line": 4690,
       "col": 24,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1955,26 +1301,8 @@
       "context": "const blob = Bun.spawnSync([\"git\", ...GIT_PLATFORM_ARGS, \"cat-file\", \"blob\", sha], {"
     },
     {
-      "file": "core/tools/aidlc-worktree.ts",
-      "line": 5224,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
-    },
-    {
       "file": "core/tools/aidlc.ts",
-      "line": 1,
-      "col": 1,
-      "kind": "bun-shebang",
-      "symbol": "bun-shebang",
-      "shim": "patched to #!/usr/bin/env node",
-      "context": "#!/usr/bin/env bun"
-    },
-    {
-      "file": "core/tools/aidlc.ts",
-      "line": 2800,
+      "line": 2804,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -1983,7 +1311,7 @@
     },
     {
       "file": "core/tools/aidlc.ts",
-      "line": 2900,
+      "line": 2904,
       "col": 53,
       "kind": "bun-global",
       "symbol": "Bun.stdin",
@@ -1992,7 +1320,7 @@
     },
     {
       "file": "core/tools/aidlc.ts",
-      "line": 2970,
+      "line": 2974,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.spawn",
@@ -2001,7 +1329,7 @@
     },
     {
       "file": "core/tools/aidlc.ts",
-      "line": 3946,
+      "line": 3950,
       "col": 19,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
@@ -2010,22 +1338,423 @@
     },
     {
       "file": "core/tools/aidlc.ts",
-      "line": 4469,
+      "line": 4473,
       "col": 17,
       "kind": "bun-global",
       "symbol": "Bun.spawnSync",
       "shim": "compat/bun-shim.ts#spawnSync (node:child_process.spawnSync)",
       "context": "const run = Bun.spawnSync([launch.command, ...launch.args, ...argv.slice(head.at + 1)], {"
+    }
+  ],
+  "patches": [
+    {
+      "file": "core/hooks/aidlc-continue-workflow.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-deliver-stage-rules.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-fold-usage.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-log-subagent.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-plan-approval-guard.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-rebuild-stage-graph.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-record-human-turn.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-review-freeze.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-reviewer-scope.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-run-sensors.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-session-end.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-session-start.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-state-transition-guard.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-statusline.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-sync-workflow-state.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-validate-state.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/aidlc-write-audit-log.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/hooks/system-install.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/skills/aidlc-issue-report/scripts/collect.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/skills/aidlc-issue-report/scripts/lib-project.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/skills/aidlc-issue-report/scripts/lib-shape.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/skills/aidlc-issue-report/scripts/lib-transcripts.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-artifact-resolution.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-attest.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-audit.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-bolt.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-claude-turn-origin.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-claude-turn-pending.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-command.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-completions.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-config-diagnostics.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-directive.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-distribution.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-doctor.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-gitignore.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-graph.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-init.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-jump.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-kiro-chat-record.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-kiro-ide-terminal.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-knowledge.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-learnings.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-lib.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-lifecycle.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-locks.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax); portable mkdir native gate replacing bun:ffi on POSIX"
+    },
+    {
+      "file": "core/tools/aidlc-log.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-machine-config.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-markdown.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-message-store.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-metrics.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-native-launcher.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-ooxml.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-orchestrate.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-pdf.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-plugin-build.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-plugin-create.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-plugin-script.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-plugin-test.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-plugin-validate.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-plugin.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-record-core.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-release.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-review-brief.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-rules-held.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-runner-gen.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-runtime-paths.ts",
+      "reason": "Node source launch detection and Node-safe bunLaunchFlags/entry guard"
+    },
+    {
+      "file": "core/tools/aidlc-runtime.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-sensor-claim-sources.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-sensor-linter.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-sensor-record.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-sensor-required-sections.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-sensor-traceability.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-sensor-type-check.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-sensor-upstream-coverage.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-sensor.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-source-file-record.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-state.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-statusline-choice.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-swarm.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-testing-posture.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-transaction.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-unit-holders.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-unit-teams.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-unit.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-usage.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-utility.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-validate.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-validity.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-windows-uninstall.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-workspace-doctor.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-workspace-sync.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
+    },
+    {
+      "file": "core/tools/aidlc-worktree.ts",
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
     },
     {
       "file": "core/tools/aidlc.ts",
-      "line": 4727,
-      "col": 5,
-      "kind": "import-meta-main",
-      "symbol": "import.meta.main",
-      "shim": "compat/bun-shim.ts#isMainEntry (Node import.meta.main compatible)",
-      "context": "if (import.meta.main) {"
+      "reason": "runtime-compat seam (Bun shim binding, entry guard, .ts import extension, erasable TS syntax)"
     }
   ],
-  "patches": []
+  "transformations": [
+    {
+      "from": "#!/usr/bin/env bun",
+      "to": "#!/usr/bin/env node",
+      "reason": "Node shebang for vendored tool entry files"
+    },
+    {
+      "from": "bun:ffi imports",
+      "to": "compat/bun-shim.ts exports",
+      "reason": "No FFI in Node; 3 files patched, portable lock gate + non-Windows/ macOS branches remain guarded"
+    },
+    {
+      "from": "import.meta.main",
+      "to": "isMainEntry(import.meta.url, process.argv[1])",
+      "reason": "Node-compatible entry guard across Node versions"
+    },
+    {
+      "from": "relative .js import specifiers",
+      "to": "relative .ts import specifiers",
+      "reason": "Node ESM resolution without bundler"
+    },
+    {
+      "from": "TypeScript parameter properties",
+      "to": "explicit fields + constructor assignments",
+      "reason": "Node type-stripping (erasable syntax only) compatibility"
+    },
+    {
+      "from": "Bun global references",
+      "to": "local named Bun import from compat/bun-shim.ts",
+      "reason": "No global Bun needed; real Bun used automatically when present (differential reference)"
+    },
+    {
+      "from": "require() in ESM",
+      "to": "createRequire(import.meta.url)",
+      "reason": "Node ESM sync require compatibility"
+    }
+  ]
 }

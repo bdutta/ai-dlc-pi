@@ -1,3 +1,6 @@
+import "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 // Teams building each Unit as a piece of work of their own (#2410): where the
 // home is, what the Unit plan says about each Unit (likely repos, what it waits
 // on), which Units the lead's own walk leaves for takes, and a Unit's build. Built on

@@ -1,3 +1,6 @@
+import "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 // Where a Claude Code turn waits to be settled (aidlc-claude-turn-origin.ts),
 // and the one cheap look every engine entry takes first. It loads only node's
 // own modules, so the engine's lean entry (aidlc.ts) loads nothing more when

@@ -1,3 +1,6 @@
+import "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 // Which checkout holds a team Unit's work (#3610): the claims this checkout has
 // seen (the claim registry cache and the local claim refs), the Units a checkout
 // walks without a claim, and the one reading of the Units held here that the

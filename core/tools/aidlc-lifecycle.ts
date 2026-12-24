@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 import { DEFAULT_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { randomUUID } from "node:crypto";
 import {
@@ -160,11 +161,13 @@ function typedHarnessList(distributions: readonly string[]): string {
 }
 
 export class LifecycleCommandError extends Error {
+  exitCode: number;
   constructor(
     message: string,
-    readonly exitCode: number,
+    exitCode: number,
   ) {
     super(message);
+    this.exitCode = exitCode;
     this.name = "LifecycleCommandError";
   }
 }
@@ -488,8 +491,10 @@ function reserveVersion(
 // the newest release of the channel the machine follows is older, so there is
 // nothing to update. Thrown before any asset downloads.
 class OlderThanRunningError extends Error {
-  constructor(readonly latest: string) {
+  latest: string;
+  constructor(latest: string) {
     super(`the newest release, ${latest}, is older than the one running`);
+    this.latest = latest;
   }
 }
 
@@ -3642,7 +3647,7 @@ export async function main(input: string[]): Promise<void> {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   main(process.argv.slice(2)).catch((error) => {
     process.stderr.write(`${JSON.stringify({ error: error instanceof Error ? error.message : String(error) })}\n`);
     process.exitCode = EXIT.failure;

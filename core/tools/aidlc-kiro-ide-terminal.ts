@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // Kiro IDE's terminal on Windows. Kiro runs its agent's shell tool (still named
 // execute_pwsh) in the person's default terminal profile. When that is Command
 // Prompt, AI-DLC's PowerShell-shaped commands split the person's words at their

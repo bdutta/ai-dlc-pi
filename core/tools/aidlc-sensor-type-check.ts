@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-sensor-type-check.ts — per-sensor script for the `type-check` sensor.
 //
 // Owns the type-check itself; the dispatcher (aidlc-sensor.ts) routes a
@@ -349,4 +350,4 @@ export function main(argv: string[]): void {
 	writeSensorResult(out);
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

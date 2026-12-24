@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 import { constructionPolicyRecovery } from "./aidlc-guard-operation.ts";
 import { DEFAULT_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { projectDirFlag, settleClaudeTurnsFirst } from "./aidlc-claude-turn-pending.ts";
@@ -307,7 +308,7 @@ import {
   resolveAuditProjectPath,
   swarmWorkerWorktreeMeta,
   UNIT_NAME_PLACEHOLDER,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 import { chatTookStepHere, setRunningStateCommandArgv, withdrawnTurnPositions } from "./aidlc-record-core.ts";
 import { personGitNameField } from "./aidlc-git-name.ts";
 import {
@@ -319,7 +320,7 @@ import {
 } from "./aidlc-swarm-source.ts";
 import { memoryDirFor, PATH_SET_SENSOR_IDS, STAGE_WIDE_SENSOR_IDS, templateEligibleArtifacts, withStageProgressRow } from "./aidlc-graph.ts";
 import { generateFireId, recordUnfinishedFire, sensorMatchesPath, unfinishedFire } from "./aidlc-sensor-record.ts";
-import { buildOutBlockedLine, buildOutHomeLocation, buildWaitsForPush, earlyStartBrought, HOME_LOCATION_FIELD, homeLocation, workspaceHomeLocation } from "./aidlc-unit-teams.js";
+import { buildOutBlockedLine, buildOutHomeLocation, buildWaitsForPush, earlyStartBrought, HOME_LOCATION_FIELD, homeLocation, workspaceHomeLocation } from "./aidlc-unit-teams.ts";
 import { recordHomeLocation, unitPlanApproved } from "./aidlc-state-upgrade.ts";
 import { unitProgressSectionRange } from "./aidlc-unit-landing.ts";
 import { artifactReusedFields, inspectRequiredArtifactInstances } from "./aidlc-artifact-resolution.ts";
@@ -965,12 +966,18 @@ let commandOutput: { stdout: string[]; stderr: string[] } | null = null;
 // guard-recovery ask, and so the router, calling the same admission function
 // in-process, gets the same refusal without a rendering step in between.
 class StateGuardRefusalError extends Error {
+  refusal: GuardRefusal;
+  attempt: GuardAttemptState;
+  resourceFingerprints: string[];
   constructor(
-    readonly refusal: GuardRefusal,
-    readonly attempt: GuardAttemptState,
-    readonly resourceFingerprints: string[],
+    refusal: GuardRefusal,
+    attempt: GuardAttemptState,
+    resourceFingerprints: string[],
   ) {
     super(refusal.userMessage);
+    this.refusal = refusal;
+    this.attempt = attempt;
+    this.resourceFingerprints = resourceFingerprints;
   }
 }
 
@@ -991,8 +998,10 @@ class StateAuditUnavailableError extends StateCommandError {}
 // open, or, when the person's own choice is on record, to record that choice,
 // or, for a change request with no words yet, to ask for them and end the turn.
 class DecisionNotMadeError extends StateCommandError {
-  constructor(msg: string, readonly guidance: "question-open" | "person-decided" | "ask-what-changes") {
+  guidance: "question-open" | "person-decided" | "ask-what-changes";
+  constructor(msg: string, guidance: "question-open" | "person-decided" | "ask-what-changes") {
     super(msg);
+    this.guidance = guidance;
   }
 }
 
@@ -1384,7 +1393,7 @@ function refusalOf(e: unknown): { plain: string } | { logged: EmitErrorMessage }
   return { logged: errorMessage(e) };
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   // Kiro IDE's terminal in Command Prompt, or where Kiro's shell integration
   // did not load: the tool runs itself as a child behind a pointer line
   // (commandPromptReplyTee); in Command Prompt it also notes at exit a reply

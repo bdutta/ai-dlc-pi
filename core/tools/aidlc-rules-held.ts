@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // Whether the chat already holds a stage's exact rule text (#2023).
 //
 // Every `next` used to send the stage's whole rule bundle, so a long

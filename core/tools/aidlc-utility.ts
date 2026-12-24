@@ -1,3 +1,7 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+
 import { DEFAULT_SUBPROCESS_TIMEOUT_MS, LONG_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { projectDirFlag, settleClaudeTurnsFirst } from "./aidlc-claude-turn-pending.ts";
 import {
@@ -16744,7 +16748,7 @@ export async function main(argv: string[]): Promise<void> {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   // Kiro IDE's terminal in Command Prompt, or where Kiro's shell integration
   // did not load: the tool runs itself as a child behind a pointer line
   // (commandPromptReplyTee); in Command Prompt it also notes at exit a reply

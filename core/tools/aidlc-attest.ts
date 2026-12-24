@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-attest.ts — Commit-level provenance: content-derived attribution from
 // git commits/diffs back to reviewed units of work, plus enrichment anchors.
 //
@@ -1875,6 +1876,6 @@ export function main(argv: string[]): void {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   main(process.argv.slice(2));
 }

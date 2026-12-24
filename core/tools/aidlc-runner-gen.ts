@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // The runner-skill generator — one tool, two runner families.
 //
 // (1) STAGE-RUNNERS: one thin `skills/aidlc-<stage>/SKILL.md`
@@ -954,7 +955,7 @@ export function regenerateRunnerSurfaces(): void {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   try {
     main(process.argv.slice(2));
   } catch (e) {

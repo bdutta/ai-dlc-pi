@@ -1,3 +1,4 @@
+import { dlopen, FFIType, type Pointer } from "../../compat/bun-shim.ts";
 // The audit and state core: where a piece of work's record lives (the record
 // folder, the intent registry, the active intent, which work and which chat a
 // command is for, the session bindings and the process ancestry behind them),
@@ -13,7 +14,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { accessSync, constants as fsConstants, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir, hostname } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve as resolvePath, sep } from "node:path";
-import { dlopen, FFIType, type Pointer } from "bun:ffi";
+
 import { ensureWorkspaceEngineFolder, runtimeHarnessDir, runtimeHarnessName, SPACE_NAME_REGEX, WORKSPACE_ENGINE_DIR, workspaceEngineFile, workspaceEnginePath } from "./aidlc-runtime-paths.ts";
 import { validateUnitName } from "./aidlc-review-records.ts";
 import { activeSpace, assertNoSymlinkInChainOrThrow, boundedGitMetadataText, DEFAULT_SPACE, ENGINE_DIR, engineDirFor, intentsDir, isPlainObject, listIntentDirs, mainCheckoutOfWorktree, pinnedWork, readAppendOnlyFileNoFollowOrThrow, readRegularFileNoFollowOrThrow, refuseEngineObserverWrite, spaceRecordRoot, withWorkPinned, workspaceRoot, writeFileAtomic } from "./aidlc-locks.ts";
@@ -538,15 +539,19 @@ export function validSessionId(sessionId: string | undefined): string | null {
 }
 
 export class SessionResolutionConflictError extends Error {
+  overrideSessionId: string;
+  ancestrySessionId: string;
   constructor(
-    readonly overrideSessionId: string,
-    readonly ancestrySessionId: string,
+    overrideSessionId: string,
+    ancestrySessionId: string,
   ) {
     super(
       `Session override "${overrideSessionId}" conflicts with the owning conversation ` +
         `"${ancestrySessionId}". Work from the owning conversation, or rebind this ` +
         "session with the intent/space switch verbs.",
     );
+    this.overrideSessionId = overrideSessionId;
+    this.ancestrySessionId = ancestrySessionId;
     this.name = "SessionResolutionConflictError";
   }
 }

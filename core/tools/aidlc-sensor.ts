@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-sensor.ts — sensor dispatcher CLI for the AIDLC framework.
 //
 // Subcommands:
@@ -1265,4 +1266,4 @@ export function main(argv: string[]): void {
 	}
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

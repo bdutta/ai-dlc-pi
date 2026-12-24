@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // The Markdown reader: markdownBlocks (block structure from the built-in
 // Bun.markdown renderer), the visibleMarkdownLines projection, and the section
 // helpers built on them. aidlc-lib.ts re-exports the names it exported before,

@@ -1,3 +1,7 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+
 // PreToolUse hook: deterministic enforcement of code-generation's
 // plan-before-generation ordering (stage file Step 2-4).
 //
@@ -3640,7 +3644,7 @@ async function evaluate(
   return 2; // harness PreToolUse reject contract: exit 2 + stderr blocks
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   const input = process.stdin.isTTY ? "" : await Bun.stdin.text();
   process.exit(await run(input));
 }

@@ -1,4 +1,8 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+
 import { settleClaudeTurnsFirst } from "./aidlc-claude-turn-pending.ts";
 import { existsSync, readdirSync, readFileSync, realpathSync, writeSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -4724,7 +4728,7 @@ export async function main(rawArgv: string[]): Promise<void> {
   process.exitCode = code;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   // The bin copy on Windows, the one binary with aidlc.cmd beside it, hands the
   // command to the active release instead of running it. Loaded only there, so
   // the dispatcher's front gate and the lean projections keep their import graph.

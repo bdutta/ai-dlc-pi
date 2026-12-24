@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-sensor-linter.ts — per-sensor script for the `linter` sensor.
 //
 // Owns the linter check itself; the dispatcher (aidlc-sensor.ts) routes a
@@ -447,4 +448,4 @@ export function main(argv: string[]): void {
 	writeSensorResult(out);
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

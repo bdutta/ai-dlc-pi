@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // AI-DLC's status line is the person's choice (#1407). Until this release it
 // shipped in the team's committed Claude Code settings and Codex config, where
 // it took the place of the status line each person had set up for themselves.

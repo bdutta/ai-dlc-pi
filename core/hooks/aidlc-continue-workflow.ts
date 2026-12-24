@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // Stop hook: enforce the forwarding loop on turn-end.
 //
 // This is one of the framework's flow-altering hooks. The advisory hooks
@@ -2348,6 +2349,6 @@ return blockStop(continuationReason(
 ), carryOnShape(projectDir, transcriptPath));
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

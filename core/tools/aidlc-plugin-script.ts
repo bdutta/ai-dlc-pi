@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // How AI-DLC starts a plugin's own script with its own runtime: the plugin's
 // doctor check (aidlc-utility.ts appendPluginDoctorChecks) and a command the
 // plugin names (aidlc.ts). One owner of that launch and its path boundary.

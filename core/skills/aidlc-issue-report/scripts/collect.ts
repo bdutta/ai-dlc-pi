@@ -1,3 +1,4 @@
+import "../../../../compat/bun-shim.ts";
 // Collect what AI-DLC and the AI tool left about a run, in two layers:
 //   <out>/safe.json   the data that is sent: every audit row and field by its own rule (lib-rows.ts), each tool's
 //                     event stream and the rest by lib-shape.ts, then redacted

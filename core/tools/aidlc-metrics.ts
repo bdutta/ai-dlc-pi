@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // Metrics emission helper for AI-DLC audit events.
 //
 // Called from the shared metrics tap in aidlc-audit.ts immediately after
@@ -464,7 +465,7 @@ export function emitMetricForAuditEvent(
   }
 }
 
-if (import.meta.main && process.argv[2] === METRIC_WORKER_ARG) {
+if (isMainEntry(import.meta.url, process.argv[1]) && process.argv[2] === METRIC_WORKER_ARG) {
   // Audit lazily requires this module, so it must remain synchronous to load.
   // Keep the standalone worker alive until its pending stdin/fetch work settles.
   const keepAlive = setInterval(() => {}, 1_000);

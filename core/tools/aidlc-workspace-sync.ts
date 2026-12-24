@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-workspace-sync.ts - reconcile a workspace against its optional
 // repos.json manifest without deleting work that cannot be recovered.
 //
@@ -1103,8 +1104,10 @@ function installStagedFile(from: string, to: string, moves: Move[]): void {
 
 // git's own reason, without its "Cloning into <staging folder>" progress line.
 export class CloneFailure extends SyncFailure {
-  constructor(message: string, readonly reason: string) {
+  reason: string;
+  constructor(message: string, reason: string) {
     super(message);
+    this.reason = reason;
   }
 }
 
@@ -1755,4 +1758,4 @@ export function main(argv: string[]): void {
   process.exit(exitCode);
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

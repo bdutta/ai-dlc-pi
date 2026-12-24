@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PreToolUse hook: deterministic enforcement of the per-unit reviewer
 // read-scope bound (stage-protocol-reviewer.md §12a).
 //
@@ -1297,7 +1298,7 @@ async function checkScope(input: string, projectDir: string, outside: boolean, b
   return 2; // harness PreToolUse reject contract: exit 2 + stderr blocks
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   // A TTY means no harness JSON is coming (test / debug contexts) - allow.
   if (process.stdin.isTTY) process.exit(0);
   process.exit(await run(await Bun.stdin.text()));

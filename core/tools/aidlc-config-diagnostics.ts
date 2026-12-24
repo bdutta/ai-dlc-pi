@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 import { DEFAULT_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import {
   KIRO_CLI_WORKFLOWS_ISSUE_ID,

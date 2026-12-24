@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 import { createHash } from "node:crypto";
 import { readSync } from "node:fs";
 import {

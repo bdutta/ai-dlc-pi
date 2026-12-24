@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PreCompact hook: Validate workflow state structure and emit SESSION_COMPACTED
 // before Claude Code compacts the conversation context. The audit event here
 // (and not in SessionStart source=compact) ensures a single, timestamped record
@@ -92,6 +93,6 @@ if (existsSync(auditFile)) {
 return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

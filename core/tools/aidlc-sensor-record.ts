@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // aidlc-sensor-record.ts: the rows of one sensor fire and the reader of a
 // sensor's `matches` glob, shared by the sensor dispatcher (aidlc-sensor.ts),
 // the gate (aidlc-state.ts fireGateSensors) and the write hook.

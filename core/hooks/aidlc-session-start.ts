@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // SessionStart hook: Emit session events (SESSION_STARTED / SESSION_RESUMED)
 // and inject workflow context for the model on resume/compaction.
 //
@@ -1036,6 +1037,6 @@ process.stdout.write(hookContextLine("SessionStart", `${contextHead}${contextRes
 return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

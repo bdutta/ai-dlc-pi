@@ -1,3 +1,7 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+
 // aidlc-unit.ts - atomic Unit claim registry and checkout-local scope binding.
 
 import { projectDirFlag, settleClaudeTurnsFirst } from "./aidlc-claude-turn-pending.ts";
@@ -215,7 +219,7 @@ import {
   isValidRepoName,
   repoNameRefusal,
   validGitRefName,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 import { classifyStateVersion, newerPlanStep, newerRecordStep, newerStateRelease, newerStateStep, recordHomeLocation, TEAM_STATE_VERSION } from "./aidlc-state-upgrade.ts";
 import { ownRemoteAmong } from "./aidlc-unit-holders.ts";
 import {
@@ -312,11 +316,11 @@ import {
   namesRepoOfItsOwn,
   ownRepoStep,
   ownRepoWayBack,
-} from "./aidlc-unit-teams.js";
+} from "./aidlc-unit-teams.ts";
 import { gitOperationUnderWay, rebaseUnderWay, recordChanged, recordCommitBlock, recordPaths, submoduleLeavesProjectRepo } from "./aidlc-git.ts";
 import { ownFilesToCommit } from "./aidlc-brought-files.ts";
 import { PERSONS_STANCE_FIRST } from "./aidlc-directive.ts";
-import { commitOwnCommand, displayRepoPath, leftFilesNamed, moveReposManifestIntoAidlc, REPOS_FILE, type WorkspaceRepoEntry, UPDATE_COMMIT_MESSAGE, UPDATE_MESSAGE_KEY, reposManifestPath, localUnreadableLine, readWorkspaceRepos, parseWorkspaceManifest, noCloneAtSharedPlace, repoCloneable, repoCloneOfferLine, repoClonePath, repoNotThereLine, REPOS_MANIFEST_PLACES, workspaceManifestWith, withoutCredentials, workspaceManifestAt } from "./aidlc-workspace-manifest.js";
+import { commitOwnCommand, displayRepoPath, leftFilesNamed, moveReposManifestIntoAidlc, REPOS_FILE, type WorkspaceRepoEntry, UPDATE_COMMIT_MESSAGE, UPDATE_MESSAGE_KEY, reposManifestPath, localUnreadableLine, readWorkspaceRepos, parseWorkspaceManifest, noCloneAtSharedPlace, repoCloneable, repoCloneOfferLine, repoClonePath, repoNotThereLine, REPOS_MANIFEST_PLACES, workspaceManifestWith, withoutCredentials, workspaceManifestAt } from "./aidlc-workspace-manifest.ts";
 import { gitConfigAfter, maskUserinfo, withoutExtTransport, workspaceCloneUrl } from "./aidlc-workspace-sync.ts";
 import { gitAddressKey } from "./aidlc-workspace-repos.ts";
 import { loadGraph } from "./aidlc-graph.ts";
@@ -1817,8 +1821,12 @@ function recordInTheWayLine(repo: string, unit: string, words: string): string {
 // A record repository that could not be read: its name and git's own words
 // (null at the look's own time limit).
 export class RecordUnread extends Error {
-  constructor(readonly repo: string, readonly said: string | null) {
+  repo: string;
+  said: string | null;
+  constructor(repo: string, said: string | null) {
     super(repo);
+    this.repo = repo;
+    this.said = said;
   }
 }
 
@@ -4701,8 +4709,10 @@ interface CandidateExactDetails {
 }
 
 class CandidateExactPolicyError extends Error {
-  constructor(message: string, readonly details: CandidateExactDetails) {
+  details: CandidateExactDetails;
+  constructor(message: string, details: CandidateExactDetails) {
     super(message);
+    this.details = details;
   }
 }
 
@@ -19441,8 +19451,14 @@ export function askWhoLeads(pd: string, word: { name: string; start?: string; le
 // words came in (`again`), so trying again never asks for them twice; with the
 // lead's question first (`ask`), the command to run once they answer it.
 class LeadWordUnwritten extends Error {
-  constructor(message: string, readonly again: string, readonly ask?: ReturnType<typeof planChangeQuestion>, readonly onYes?: string) {
+  again: string;
+  ask?: ReturnType<typeof planChangeQuestion>;
+  onYes?: string;
+  constructor(message: string, again: string, ask?: ReturnType<typeof planChangeQuestion>, onYes?: string) {
     super(message);
+    this.again = again;
+    this.ask = ask;
+    this.onYes = onYes;
   }
 }
 
@@ -20617,6 +20633,6 @@ export function main(argv: string[]): void | Promise<void> {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   main(process.argv.slice(2));
 }

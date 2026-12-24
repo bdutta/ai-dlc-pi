@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // Kiro's own chat record (Kiro IDE and Kiro CLI v3 alike):
 // ~/.kiro/sessions/<workspace id>/<session id>/messages.jsonl (and the chat's
 // session.json beside it), found by the session id alone, so the workspace hash

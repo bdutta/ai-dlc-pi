@@ -1,3 +1,7 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+
 import { spawnSync } from "node:child_process";
 import { projectDirFlag, settleClaudeTurnsFirst } from "./aidlc-claude-turn-pending.ts";
 import { existsSync, readFileSync } from "node:fs";
@@ -68,7 +72,7 @@ import {
   isTeamUnitOwnership,
   unitMajorConstructionStageSlugs,
   unitSkippedItsCode,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 
 // The EFFECTIVE per-stage action: the live state file's EXECUTE/SKIP suffix
 // (a recomposed plan) wins over the static scope grid - the same resolution
@@ -278,7 +282,7 @@ export function reverseEngineeringRedoNotice(from: { slug: string; name: string;
   return `${REVERSE_ENGINEERING_REDO_LEAD}${stageLabel(from, from.slug) ?? "where we were"}.`;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   void main(process.argv.slice(2));
 }
 

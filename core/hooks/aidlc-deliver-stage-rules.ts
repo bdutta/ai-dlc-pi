@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PreToolUse hook: make required active-stage rules deterministic across the
 // conductor-to-subagent boundary.
 //
@@ -641,4 +642,4 @@ function deliver(parsed: HookInput, projectDir: string): number {
   return 0;
 }
 
-if (import.meta.main) process.exit(await run(await Bun.stdin.text()));
+if (isMainEntry(import.meta.url, process.argv[1])) process.exit(await run(await Bun.stdin.text()));

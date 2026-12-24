@@ -166,12 +166,19 @@ export function isOsLine(value: string): boolean {
 }
 
 export class Shaper {
+  v: Vocab;
+  labels: Labels;
+  known: Map<string, string>;
   // `known`: the dictionary's own labels for Unit and intent names, so safe.json and the report agree.
   constructor(
-    private readonly v: Vocab,
-    readonly labels: Labels,
-    private readonly known: Map<string, string> = new Map(),
-  ) {}
+    v: Vocab,
+    labels: Labels,
+    known: Map<string, string> = new Map(),
+  ) {
+    this.v = v;
+    this.labels = labels;
+    this.known = known;
+  }
   // How a row value's raw pieces become labels (lib-rows.ts); collect.ts shapes the audit rows with it.
   readonly rowShape: Shape = { label: (kind, raw) => this.labels.label(kind, raw), known: (raw) => this.known.get(raw) };
 

@@ -11,7 +11,7 @@ import {
   readAllAuditShards,
   rememberRawFingerprint,
   staleStageLine,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 import { loadGraph } from "./aidlc-graph.ts";
 import { withdrawnTurnPositions } from "./aidlc-record-core.ts";
 import { SLUG_RE as STAGE_SLUG_RE } from "./aidlc-stage-schema.ts";

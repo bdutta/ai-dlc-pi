@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-bolt.ts — Construction-phase bolt lifecycle
 //
 // A bolt is one execution of stages 3.1-3.5 for a Unit (or small group of
@@ -85,7 +86,7 @@ import {
   legacyParkedRefPrefix,
   printUsageAndExit,
   resolveInvokingSessionId,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 import { isReadOnlyEngineProbe } from "./aidlc-locks.ts";
 import { chatTookStepHere, showReplyLinesWithThisCall } from "./aidlc-record-core.ts";
 import { aidlcDispatcherInvocation, bunLaunchFlags, compiledExecutable, entrySkillInvocation } from "./aidlc-runtime-paths.ts";
@@ -1712,6 +1713,6 @@ function failJson(
   process.exit(1);
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   await main(process.argv.slice(2));
 }

@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import {
@@ -218,6 +219,8 @@ export const BUN_LAUNCH_CONFIG = "aidlc-bunfig.toml";
 // bundle, or a person removed it), so a child never meets Bun's refusal.
 export function bunLaunchFlags(toolsDir = MODULE_TOOLS_DIR, bun = !isCompiledExecutable()): string[] {
   if (!bun) return [];
+  // Node shim: Node does not accept Bun launch flags.
+  if (basename(process.execPath).toLowerCase().startsWith("node")) return [];
   const config = join(toolsDir, BUN_LAUNCH_CONFIG);
   return existsSync(config) ? [`--config=${config}`, "--no-env-file"] : ["--no-env-file"];
 }
@@ -434,6 +437,8 @@ export function isCompiledExecutable(
   executable = process.execPath,
 ): boolean {
   const executableName = basename(executable.replace(/\\/g, "/")).toLowerCase();
+  // Node shim: a Node source launch is not a compiled aidlc executable.
+  if (executableName.startsWith("node")) return false;
   return isCompiledModuleUrl(moduleUrl) || !executableName.startsWith("bun");
 }
 
@@ -1340,7 +1345,8 @@ const AIDLC_FOLDER_NAMES = new Set([
 ]);
 
 export class LinkedFolderError extends Error {
-  constructor(readonly folder: string) {
+  folder: string;
+  constructor(folder: string) {
     const parts = folder.split(/[\\/]/);
     const known = parts.findIndex((part) => !AIDLC_FOLDER_NAMES.has(part));
     super(
@@ -1350,6 +1356,7 @@ export class LinkedFolderError extends Error {
         : `${known === 0 ? "This project" : parts.slice(0, known).join(sep)} holds a link, so AI-DLC changed nothing there. ` +
           "Replace the link with a real folder or file, then run this again.",
     );
+    this.folder = folder;
   }
 }
 

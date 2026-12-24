@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 import { randomUUID } from "node:crypto";
 import {
   chmodSync,
@@ -508,16 +509,22 @@ export class TransactionFilesystemError extends Error {
     "Use a mount that supports mutable files, exclusive creation, file synchronization, and file/directory rename, " +
     "or use local storage such as ext4 or XFS on EC2/EBS. Directory locking supports cooperating processes on one host using one shared mount.";
 
+  root: string;
+  operation: string;
+  code: string;
   constructor(
-    readonly root: string,
-    readonly operation: string,
-    readonly code: string,
+    root: string,
+    operation: string,
+    code: string,
     cause: unknown,
   ) {
     super(
       `Cannot use the filesystem at ${root}: ${operation} failed (${code}).`,
       { cause },
     );
+    this.root = root;
+    this.operation = operation;
+    this.code = code;
     this.name = "TransactionFilesystemError";
   }
 }
@@ -569,8 +576,10 @@ export class TransactionBusyError extends TransactionLockStateError {
 // exactly this class. Unlike the filesystem errors above it keeps the name
 // "Error", so a caller that prints the name or the stack shows a plain Error.
 export class TransactionTargetChangedError extends Error {
-  constructor(readonly path: string) {
+  path: string;
+  constructor(path: string) {
     super(`${path}: source changed after planning`);
+    this.path = path;
   }
 }
 

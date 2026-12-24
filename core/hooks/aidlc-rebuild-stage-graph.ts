@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PostToolUse hook (Bash matcher): Dispatch `aidlc-runtime.ts compile`
 // after every transition-class audit emit.
 //
@@ -435,7 +436,7 @@ try {
 return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }
 import { spawnSync } from "node:child_process";

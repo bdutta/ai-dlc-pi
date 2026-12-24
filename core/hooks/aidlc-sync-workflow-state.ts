@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PostToolUse hook: Sync aidlc-state.md current stage.
 //
 // Two activation paths, distinguished by the payload:
@@ -191,6 +192,6 @@ try {
 return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

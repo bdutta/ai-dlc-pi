@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // UserPromptSubmit and question-box PostToolUse hook: record a HUMAN_TURN event
 // (human-presence gate).
 //
@@ -1183,7 +1184,7 @@ try {
 return 0;
 }
 
-// There is intentionally no import.meta.main fallback. The dispatcher is the
+// There is intentionally no isMainEntry(import.meta.url, process.argv[1]) fallback. The dispatcher is the
 // only process allowed to activate this authority-bearing hook; executing the
 // script path directly consumes no payload and mints nothing.
 if (

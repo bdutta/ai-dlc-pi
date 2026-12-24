@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 import { createHash, randomUUID } from "node:crypto";
 import {
   existsSync,

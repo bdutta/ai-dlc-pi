@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // Stage-graph library + CLI. Exports the 8-function API consumed by
 // the doctor collector (see aidlc-utility.ts collectDoctorReport) and the
 // runtime resolution layer (lib.ts's nextInScopeStage,
@@ -4781,4 +4782,4 @@ export async function main(argv: string[]): Promise<void> {
   }
 }
 
-if (import.meta.main) void main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) void main(process.argv.slice(2));

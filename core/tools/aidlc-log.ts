@@ -1,3 +1,7 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+
 // aidlc-log.ts — Interaction audit helper
 //
 // Records DECISION_RECORDED (before AskUserQuestion), QUESTION_ANSWERED
@@ -311,7 +315,7 @@ import {
   planApprovalAskIsOpen,
   LEGACY_PLAN_APPROVAL_RECOVERY_CHOICE,
   resolveCeremony,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 import type {
   StageEntry,
   GuardAttemptState,
@@ -325,12 +329,12 @@ import type {
   ReviewRecordDerivedFinding,
   ReviewVerdict,
   AuditShardEvent,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 import {
   deriveReviewFindingsList,
   readReviewArtifactContexts,
   renderReadableReviewCopy,
-} from "./aidlc-review-brief.js";
+} from "./aidlc-review-brief.ts";
 import {
   approvedPlanChangeReviewLine,
   codeGenerationPlanApprovalQuestionEvidence,
@@ -355,7 +359,7 @@ import {
   recordPlanApprovalLegacyRecoveryAnswer,
   REVIEW_TESTING_CONTRACT_FIELD,
   reviewedTestingContract,
-} from "./aidlc-testing-posture.js";
+} from "./aidlc-testing-posture.ts";
 import { aidlcDispatcherInvocation, aidlcEngineCommand, aidlcToolInvocation, bunLaunchFlags, compiledExecutable, entrySkillInvocation, quoteCommandArgument, swarmUnitTestCommand } from "./aidlc-runtime-paths.ts";
 import { DEFAULT_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { chatTookStepHere, showReplyLinesWithThisCall } from "./aidlc-record-core.ts";
@@ -3976,8 +3980,10 @@ function openUnitCompletionCommand(pd: string, stage: string, unit: string | und
 // `changeNotices`: lines this request already recorded as said (a change
 // accepted under relaxed or off), carried on its refusal so they reach the person.
 class ReviewRefusal extends Error {
-  constructor(message: string, readonly changeNotices: readonly string[] = []) {
+  changeNotices: readonly string[];
+  constructor(message: string, changeNotices: readonly string[] = []) {
     super(message);
+    this.changeNotices = changeNotices;
   }
 }
 
@@ -6457,7 +6463,7 @@ function error(msg: string, changeNotices: readonly string[] = []): never {
   emitError(pd, "aidlc-log", command, msg, undefined, undefined, changeNotices);
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   // Kiro IDE's terminal in Command Prompt, or where Kiro's shell integration
   // did not load: the tool runs itself as a child behind a pointer line
   // (commandPromptReplyTee); in Command Prompt it also notes at exit a reply

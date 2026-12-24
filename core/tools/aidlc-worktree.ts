@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-worktree.ts — Construction-phase worktree primitive.
 //
 // Subcommands: create, merge, discard, restore, purge, list, verify, info.
@@ -96,7 +97,7 @@ import {
   findStageBySlug,
   asksForHelp,
   printUsageAndExit,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 import { afterApprovedSkeleton, autonomyGrantedOnRecord } from "./aidlc-construction-checkpoints.ts";
 import { quoted } from "./aidlc-brought-files.ts";
 import { mainCheckoutChangeStep } from "./aidlc-message-store.ts";
@@ -5221,6 +5222,6 @@ function error(msg: EmitErrorMessage): never {
   emitError(pd, "aidlc-worktree", command, msg);
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   main(process.argv.slice(2));
 }

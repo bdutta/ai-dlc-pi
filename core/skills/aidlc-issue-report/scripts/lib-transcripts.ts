@@ -454,7 +454,8 @@ type Op = (s: Summary, calls: Calls, session: string) => void;
 class Tally {
   private ops: { ts: string; op: Op }[] = [];
   // The session the events belong to (the tool's own id for it).
-  constructor(readonly session = "") {}
+  session: string;
+  constructor(session = "") { this.session = session; }
   add(ts: string, op: Op) {
     this.ops.push({ ts, op });
   }

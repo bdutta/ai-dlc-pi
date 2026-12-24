@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-pdf.ts - AI-DLC's own PDF reader, on Bun's built-ins only, for a machine without pdftotext (the knowledge
 // index runs pdftotext first where it is installed). `pdfText` is pure: bytes in, text out. `readPdfMain` is the
 // same reader as a child process, which the engine runs under the extraction timeout so a file that takes too long
@@ -21,9 +22,9 @@ export const PDF_TOTAL_INFLATE_MAX = 256 * 1024 * 1024;
 const FORM_DEPTH_MAX = 8;
 const PAGE_TREE_DEPTH_MAX = 64;
 
-class PName { constructor(readonly n: string) {} }
-class PRef { constructor(readonly num: number, readonly gen: number) {} }
-class POp { constructor(readonly op: string) {} }
+class PName { n: string; constructor(n: string) { this.n = n; } }
+class PRef { num: number; gen: number; constructor(num: number, gen: number) { this.num = num; this.gen = gen; } }
+class POp { op: string; constructor(op: string) { this.op = op; } }
 type Val = number | boolean | null | Buffer | PName | PRef | POp | Val[] | Dict;
 type Dict = Map<string, Val>;
 interface Stream { dict: Dict; data: Buffer; num: number; gen: number }
@@ -185,7 +186,9 @@ class Doc {
   trailer: Dict = new Map();
   failedStreams = 0;
 
-  constructor(readonly buf: Buffer) {
+  buf: Buffer;
+  constructor(buf: Buffer) {
+    this.buf = buf;
     this.s = buf.toString("latin1");
     if (!/%PDF-/.test(this.s.slice(0, 1024))) throw new PdfError("it is not a PDF");
     for (const m of this.s.matchAll(/(?<![\d.])(\d+)\s+(\d+)\s+obj\b/g)) {
@@ -760,4 +763,4 @@ export function readPdfMain(argv: string[]): number {
   return 0;
 }
 
-if (import.meta.main) process.exitCode = readPdfMain(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) process.exitCode = readPdfMain(process.argv.slice(2));

@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // Deterministic offline scaffold for a new AIDLC plugin repository.
 
 import {
@@ -422,6 +423,6 @@ export function main(argv: string[]): number {
   return result.valid ? 0 : 1;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exitCode = main(process.argv.slice(2));
 }

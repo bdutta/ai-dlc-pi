@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { isMainEntry } from "../../compat/bun-shim.ts";
 import {
   emitResult,
   globalOptions,
@@ -301,6 +302,6 @@ export async function main(argv: string[]): Promise<void> {
   emitResult(result, globalOptions(argv));
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   void main(process.argv.slice(2));
 }

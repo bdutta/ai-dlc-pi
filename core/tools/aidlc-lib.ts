@@ -1,3 +1,7 @@
+import { Bun } from "../../compat/bun-shim.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+
 import { DEFAULT_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { lockFolderHeldGiveUpMs, lockFolderHeldLine } from "./aidlc-lock-line.ts";
 import { committedTextBytes, reviewManifestForms } from "./aidlc-review-manifest.ts";
@@ -15118,9 +15122,11 @@ export interface BoltIdentity {
 export type BoltIdentityErrorCode = "NO_INTENT" | "NO_INTENT_UUID" | "AMBIGUOUS_INTENT_ID8";
 
 export class BoltIdentityError extends Error {
+  code: BoltIdentityErrorCode;
+  recordDir: string | null;
   constructor(
-    readonly code: BoltIdentityErrorCode,
-    readonly recordDir: string | null,
+    code: BoltIdentityErrorCode,
+    recordDir: string | null,
     slug: string,
   ) {
     super(
@@ -15131,6 +15137,8 @@ export class BoltIdentityError extends Error {
           : `Intent record ${recordDir} has no registry identity (uuid); adopt or re-create the intent before Construction. ` +
             "Bolt worktrees are named by intent so parallel intents cannot collide.",
     );
+    this.code = code;
+    this.recordDir = recordDir;
     this.name = "BoltIdentityError";
   }
 }

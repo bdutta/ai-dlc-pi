@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 import { projectDirFlag, settleClaudeTurnsFirst } from "./aidlc-claude-turn-pending.ts";
 import { LONG_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { proveMessage } from "./aidlc-message-store.ts";
@@ -4706,8 +4707,10 @@ type SwitchRemedy =
   | { kind: "text"; text: string };
 
 class SwitchRefusal extends Error {
-  constructor(message: string, readonly remedy: SwitchRemedy) {
+  remedy: SwitchRemedy;
+  constructor(message: string, remedy: SwitchRemedy) {
     super(message);
+    this.remedy = remedy;
   }
 }
 
@@ -8072,12 +8075,16 @@ function installedSourceCandidates(
 // the copy channel, `--pin` on a native install), so both travel with the
 // error instead of being guessed from its text.
 class MissingInstalledSource extends Error {
+  distribution: string;
+  requiredVersion?: string;
   constructor(
     message: string,
-    readonly distribution: string,
-    readonly requiredVersion?: string,
+    distribution: string,
+    requiredVersion?: string,
   ) {
     super(message);
+    this.distribution = distribution;
+    this.requiredVersion = requiredVersion;
   }
 }
 
@@ -8132,8 +8139,10 @@ function ownFilesCoverChoices(
 }
 
 class NeedsRelease extends Error {
-  constructor(readonly need: ReleaseNeed) {
+  need: ReleaseNeed;
+  constructor(need: ReleaseNeed) {
     super(releaseNeedSentence(need));
+    this.need = need;
   }
 }
 
@@ -8282,16 +8291,20 @@ function selectSource(
 // config, since a rule read through one would be left out of the plan. The
 // failure names the project path, so the person can put the file itself there.
 class ProjectLinkError extends Error {
-  constructor(readonly path: string, link: boolean) {
+  path: string;
+  constructor(path: string, link: boolean) {
     super(`${shownValue(path)} is ${link ? "a link" : "not a regular file"}`);
+    this.path = path;
   }
 }
 
 // The person's .claude/settings.json does not parse. Config merges into it, so
 // it stops before any read of it, naming the file; the file is left as it is.
 class ProjectSettingsError extends Error {
-  constructor(readonly path: string, reason: string) {
+  path: string;
+  constructor(path: string, reason: string) {
     super(`${shownValue(path)} is not valid JSON (${reason})`);
+    this.path = path;
   }
 }
 
@@ -8543,8 +8556,10 @@ type FirstRunKiroSession = {
 // A question config asked got no answer: the person cancelled it, or the
 // input closed (EOF) so no answer can come.
 class FirstRunCancelled extends Error {
-  constructor(readonly inputClosed = false) {
+  inputClosed: boolean;
+  constructor(inputClosed = false) {
     super(inputClosed ? "the input closed before the question was answered" : "the question was cancelled");
+    this.inputClosed = inputClosed;
   }
 }
 
@@ -15554,7 +15569,7 @@ export async function main(
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   main(process.argv.slice(2)).catch((error) => {
     process.stderr.write(`${JSON.stringify({ error: error instanceof Error ? error.message : String(error) })}\n`);
     process.exitCode = EXIT.failure;

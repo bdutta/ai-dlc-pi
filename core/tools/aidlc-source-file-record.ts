@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 // What a source walk noted of each file it hashed, so a later walk does not
 // read a file again that has not changed since: its size, its times and its
 // identity on the disk, and the hashes taken. A walk of the project's live tree

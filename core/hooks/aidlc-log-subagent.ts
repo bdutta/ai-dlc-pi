@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // SubagentStop hook: Emit SUBAGENT_COMPLETED when a subagent finishes.
 //
 // Receives JSON on stdin with subagent info. Audits only while a workflow is
@@ -231,6 +232,6 @@ export async function run(input: string): Promise<number> {
   return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

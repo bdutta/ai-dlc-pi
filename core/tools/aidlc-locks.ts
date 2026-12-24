@@ -1,3 +1,4 @@
+import { Bun, dlopen, FFIType, type Pointer } from "../../compat/bun-shim.ts";
 // Atomic file writes and the locks: writeFileAtomic and writeBufferAtomic, the
 // per-intent and workspace audit locks with their owner stamps and reaper, the
 // directive lock, and the doctor probe for leaked locks. With them ride the
@@ -13,7 +14,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { closeSync, constants as fsConstants, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, realpathSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve as resolvePath, sep, win32 } from "node:path";
-import { dlopen, FFIType, type Pointer } from "bun:ffi";
+
 import {
   acceptsSyncUploadLinks,
   hardLinkRefusal,
@@ -286,13 +287,15 @@ export const ACTIVE_DIRECTIVE_LOCK = "active-directive.lock";
 // earlier release's engine files byte for byte in an observer too, so the
 // observer reads the same approval and open question as the next step.
 export class EngineModeViolationError extends Error {
-  constructor(readonly primitive: string) {
+  primitive: string;
+  constructor(primitive: string) {
     super(
       `An engine observer (${
         isStopHookProbe() ? STOP_HOOK_PROBE_ENV : ROUTE_CHECK_ENV
       }) reached the durable write primitive "${primitive}". Observers read the ` +
         "current directive and must change no project bytes. This is an engine defect, not a workflow problem.",
     );
+    this.primitive = primitive;
     this.name = "EngineModeViolationError";
   }
 }
@@ -797,6 +800,7 @@ function macProcessGeneration(pid: number): string | null {
 
 type NativeGateMutexReceipt =
   | { kind: "posix"; fd: number }
+  | { kind: "dir"; path: string }
   | {
       kind: "windows";
       handle: Pointer;
@@ -855,19 +859,11 @@ function tryAcquireNativeGateMutex(
       return null;
     }
   }
+  // Node shim: portable cross-process gate via atomic mkdir (EEXIST = held).
   try {
-    if (POSIX_GATE_API === undefined) {
-      POSIX_GATE_API = loadPosixGateApi();
-    }
-    if (POSIX_GATE_API === null) return null;
-    const fd = openSync(path, "a+", 0o600);
-    if (POSIX_GATE_API.symbols.flock(fd, 2 | 4) !== 0) {
-      closeSync(fd);
-      return null;
-    }
-    return { kind: "posix", fd };
+    mkdirSync(path, { mode: 0o700 });
+    return { kind: "dir", path };
   } catch {
-    POSIX_GATE_API = null;
     return null;
   }
 }
@@ -887,6 +883,10 @@ function acquireNativeGateMutex(
 }
 
 function releaseNativeGateMutex(receipt: NativeGateMutexReceipt): void {
+  if (receipt.kind === "dir") {
+    try { rmSync(receipt.path, { recursive: true, force: true }); } catch { /* already released */ }
+    return;
+  }
   if (receipt.kind === "posix") {
     try { POSIX_GATE_API?.symbols.flock(receipt.fd, 8); } catch { /* closing also unlocks */ }
     try { closeSync(receipt.fd); } catch { /* already closed */ }

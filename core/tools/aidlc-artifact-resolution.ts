@@ -25,7 +25,7 @@ import {
   auditBlockField,
   toPosix,
   usesStageLevelPerUnitArtifacts,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 
 export interface ArtifactOwnerNode {
   slug: string;

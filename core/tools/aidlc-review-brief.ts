@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-review-brief.ts - deterministic review and summary decision context.
 //
 // Review artifacts remain receipt-frozen. Human finding dispositions therefore
@@ -65,14 +66,14 @@ import {
   unreadableFindingsTableFinding,
   validateUnitName,
   writeRecordFileNoFollow,
-} from "./aidlc-lib.js";
+} from "./aidlc-lib.ts";
 import { aidlcDispatcherInvocation } from "./aidlc-runtime-paths.ts";
 import { unitsBuiltHereGateOpen } from "./aidlc-unit-teams.ts";
 import {
   checkpointGateStages,
   constructionCheckpointKind,
   resolveConstructionCheckpoint,
-} from "./aidlc-construction-checkpoints.js";
+} from "./aidlc-construction-checkpoints.ts";
 
 export { reviewFindingFingerprint, type ReviewFinding, type ReviewFindingStatus };
 
@@ -3144,7 +3145,7 @@ export function main(argv: string[]): void {
   }
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   try {
     main(process.argv.slice(2));
   } catch (error) {

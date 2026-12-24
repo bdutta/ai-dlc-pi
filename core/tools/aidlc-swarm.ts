@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // Swarm convergence referee — the deterministic verdict surface the conductor consults.
 //
 // The swarm follows the recorded Construction execution policy inside a live
@@ -4103,4 +4104,4 @@ export function main(argv: string[]): void {
   }
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

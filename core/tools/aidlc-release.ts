@@ -1,3 +1,4 @@
+import { Bun } from "../../compat/bun-shim.ts";
 import { DEFAULT_SUBPROCESS_TIMEOUT_MS, LONG_SUBPROCESS_TIMEOUT_MS, EXTENDED_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { createHash } from "node:crypto";
 import {
@@ -111,19 +112,25 @@ function validateSelectedAsset(asset: ReleaseAsset, version: string): void {
 }
 
 export class ReleaseUnavailableError extends Error {
+  code?:
+    | "preview-api-required"
+    | "preview-unpublished"
+    | "preview-list-too-large"
+    | "certificate-untrusted"
+    | "unreachable"
+    | "not-found";
   constructor(
     message: string,
-    readonly code?:
+    code?:
       | "preview-api-required"
       | "preview-unpublished"
       | "preview-list-too-large"
       | "certificate-untrusted"
-      // The first request found no one to connect to; config names the site.
       | "unreachable"
-      // The release's own version file is not there: the site has no such release.
       | "not-found",
   ) {
     super(message);
+    this.code = code;
     this.name = "ReleaseUnavailableError";
   }
 }

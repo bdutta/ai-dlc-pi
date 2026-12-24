@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // aidlc-ooxml.ts - the text of a Word (.docx) or Excel (.xlsx) file for the
 // knowledge index, read with Bun's built-ins only. Both are zip archives of
 // XML. Bytes in, text out, no I/O, except `readOfficeMain`, the reader as the
@@ -363,4 +364,4 @@ export function readOfficeMain(argv: string[]): number {
   return 0;
 }
 
-if (import.meta.main) process.exitCode = readOfficeMain(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) process.exitCode = readOfficeMain(process.argv.slice(2));

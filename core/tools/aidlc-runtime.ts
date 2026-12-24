@@ -1,3 +1,4 @@
+import { isMainEntry } from "../../compat/bun-shim.ts";
 // Runtime-graph compile + read tool. Materialises a per-workflow
 // runtime-graph.json from audit shards + per-stage memory.md files; the
 // data-plane mirror of stage-graph.json (which is structural truth).
@@ -1485,4 +1486,4 @@ export function main(argv: string[]): void {
   }
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+if (isMainEntry(import.meta.url, process.argv[1])) main(process.argv.slice(2));

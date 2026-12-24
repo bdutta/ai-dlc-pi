@@ -1,3 +1,4 @@
+import { Bun, isMainEntry } from "../../compat/bun-shim.ts";
 // PostToolUse hook (Write|Edit matcher): the headline data-plane
 // integration for the sensor system. Reads pre-resolved
 // `sensors_applicable` for the active stage off `stage-graph.json` and
@@ -310,6 +311,6 @@ for (const entry of applicableSensors) {
 return 0;
 }
 
-if (import.meta.main) {
+if (isMainEntry(import.meta.url, process.argv[1])) {
   process.exit(await run(await Bun.stdin.text()));
 }

@@ -1,3 +1,4 @@
+import "../../../../compat/bun-shim.ts";
 // Where the AI-DLC project is, which harness trees it has, and which build.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
