@@ -178,9 +178,18 @@ affiliates and licensed under MIT No Attribution (MIT-0); see [`LICENSE.upstream
 and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). This is an unofficial port and is not
 affiliated with or endorsed by AWS.
 
+## Security
+
+A retroactive `/gsd:secure-phase` audit was completed for all six milestone phases at ASVS level 1
+(block-on threshold: high). All 78 unique threat-model rows are closed or documented as accepted
+low-risk items, with `threats_open: 0` for every phase. Per-phase reports live under
+`.planning/milestones/v1.0-phases/*-SECURITY.md`, and the milestone audit is recorded in
+`.planning/milestones/v1.0-MILESTONE-AUDIT.md`.
+
 ## Known caveats
 
 - Development/verification in this repository occurred with `/home/bdutta/.local/bin/pi` symlinked
   to `pig`; native `pi` in-process validation remains a documented manual step.
-- Security audit phases (`/gsd:secure-phase`) were not run for the GSD phases; see
-  `.planning/v1.0-MILESTONE-AUDIT.md`.
+- GSD role dispatch (`gsd-executor`, `gsd-verifier`, `gsd-integration-checker`, etc.) was unavailable
+  in the development environment; plan/execute/verify/audit work was performed inline with full
+  automated test evidence.
