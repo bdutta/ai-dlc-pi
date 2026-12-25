@@ -1,11 +1,31 @@
 {
   "name": "ai-dlc-pi",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "Unofficial port of AWS AI-DLC as a TypeScript/Node extension for the pi and pig agentic coding harnesses.",
+  "keywords": [
+    "pig-package",
+    "pi-package"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bdutta/ai-dlc-pi"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.13"
   },
+  "files": [
+    "bin/",
+    "compat/",
+    "core/",
+    "docs/",
+    "extensions/",
+    "harness/",
+    "README.md",
+    "UPSTREAM.md",
+    "LICENSE.upstream",
+    "THIRD_PARTY_NOTICES.md"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.mjs tests/compat/*.test.mjs tests/differential/*.test.mjs"
   },

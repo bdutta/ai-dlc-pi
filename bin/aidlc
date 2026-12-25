@@ -9,7 +9,7 @@ if (!cmd || cmd === "--help" || cmd === "-h") {
   process.exit(0);
 }
 if (cmd === "version" || cmd === "--version") {
-  console.log("ai-dlc 0.1.0 (upstream AI-DLC 2.12.0)");
+  console.log("ai-dlc 1.0.0 (upstream AI-DLC 2.12.0)");
   process.exit(0);
 }
 if (cmd === "init") {

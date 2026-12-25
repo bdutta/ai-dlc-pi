@@ -72,7 +72,7 @@ export function engineArgsFor(parsed: ParsedAidlcArgs): string[] {
 export async function runAidlcCommand(input: string | string[] | undefined, opts: { projectDir: string; sessionId?: string; harness?: "pi" | "pig"; env?: Record<string, string | undefined>; nextDirective?: (args: string[], o: any) => any }) {
   const parsed = parseAidlcArgs(input);
   if (parsed.command === "help") return { ok: true, output: HELP, parsed };
-  if (parsed.command === "version") return { ok: true, output: "ai-dlc 0.1.0 (upstream AI-DLC 2.12.0)", parsed };
+  if (parsed.command === "version") return { ok: true, output: "ai-dlc 1.0.0 (upstream AI-DLC 2.12.0)", parsed };
   if (parsed.command === "error") return { ok: false, output: parsed.error ?? "invalid arguments", parsed };
   if (parsed.command === "status") {
     const state = deriveStateFromDisk(opts.projectDir);
